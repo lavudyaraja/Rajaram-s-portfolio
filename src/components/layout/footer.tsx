@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import PixelPortrait from "./PixelPortrait";
-import styles from "./footer.module.css";
 import { PROFILE } from "@/data/profile";
 import { portfolioBody as footerFont } from "@/lib/fonts";
 import { ArrowUp, ArrowUpRight, Briefcase, Github, Linkedin, Twitter, Youtube } from "lucide-react";
+import Link from "next/link";
+import PixelPortrait from "./PixelPortrait";
+import styles from "./footer.module.css";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-4";
 

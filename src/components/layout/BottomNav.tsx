@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { motion, LayoutGroup, useReducedMotion } from "motion/react";
-import { Home, UserRound, GraduationCap, Brain, FolderKanban, ArrowUpRight, Briefcase, BookOpen, Award, Download, Grid2X2, X } from "lucide-react";
-import { portfolioBody } from "@/lib/fonts";
 import { PROFILE } from "@/data/profile";
+import { portfolioBody } from "@/lib/fonts";
+import { ArrowUpRight, Award, BookOpen, Brain, Briefcase, Download, FolderKanban, GraduationCap, Grid2X2, Home, UserRound, X } from "lucide-react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import styles from "./BottomNav.module.css";
 
 const items = [

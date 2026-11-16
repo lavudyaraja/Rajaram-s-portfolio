@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { useInView, useReducedMotion } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, Orbit, RotateCw } from "lucide-react";
-import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
 import { SKILLS } from "@/data/skills";
-import { SKILL_ICONS } from "./SkillIcons";
+import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { ArrowDownRight, ArrowUpRight, Orbit, RotateCw } from "lucide-react";
+import { useInView, useReducedMotion } from "motion/react";
+import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import styles from "./CombinedSkills.module.css";
+import { SKILL_ICONS } from "./SkillIcons";
 
 const RINGS = [
   { count: 10, radius: 17, duration: 28, direction: "normal" },
@@ -130,7 +130,7 @@ export default function Skills() {
                 );
               })}
             </ul>
-            {<button type="button" className={styles.core} disabled={!!reduceMotion} onClick={() => setSwirl(value => value + 1)} aria-label="Swirl all skills"><Orbit size={29} aria-hidden="true" /><span className={portfolioDisplay.className}>Skills<br />universe</span><small><RotateCw size={10} aria-hidden="true" />Click to swirl</small></button>}
+            <button type="button" className={styles.core} disabled={!!reduceMotion} onClick={() => setSwirl(value => value + 1)} aria-label="Swirl all skills"><Orbit size={29} aria-hidden="true" /><span className={portfolioDisplay.className}>Skills<br />universe</span><small><RotateCw size={10} aria-hidden="true" />Click to swirl</small></button>
 
           </div>
         </div>

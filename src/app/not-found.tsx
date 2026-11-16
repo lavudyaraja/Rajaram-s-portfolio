@@ -1,13 +1,17 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { 
-  Home, Search, ArrowLeft, Ghost, 
-  Terminal, Zap, Code, Cpu, 
-  Sparkles, ArrowRight
+import {
+  ArrowLeft,
+  ArrowRight,
+  Code, Cpu,
+  Ghost,
+  Home, Search,
+  Sparkles,
+  Zap
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
 
 // Animated glitch text component
 const GlitchText = ({ text, className = "" }: { text: string; className?: string }) => {

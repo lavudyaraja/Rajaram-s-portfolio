@@ -9,8 +9,7 @@ A stunning, fully responsive portfolio website showcasing modern web development
 ## ✨ Key Features
 
 ### 🎨 Advanced UI/UX Design
-- **Multiple Navigation Themes** - Choose from Futuristic, Quantum, Cyberpunk, Minimalist, and Hidden navbar designs
-- **Hidden Navbar with Welcome Message** - Elegant horizontal scrolling animation with multi-color gradients
+- **Responsive Navigation Dock** - Section links on desktop and a compact menu on mobile
 - **Interactive Skills Section** with tabbed categories and real technology icons
 - **Animated Hero Section** with floating elements and dynamic backgrounds
 - **Responsive Timeline** for education and experience
@@ -19,7 +18,7 @@ A stunning, fully responsive portfolio website showcasing modern web development
 - **Blog Coming Soon Page** with animated counters and newsletter signup
 
 ### 🚀 Performance & Architecture
-- **Next.js 14+** with App Router for optimal performance
+- **Next.js 16** with App Router for optimal performance
 - **TypeScript** for type-safe development
 - **TailwindCSS** for utility-first styling
 - **Component-Based Architecture** for maintainability
@@ -38,7 +37,7 @@ A stunning, fully responsive portfolio website showcasing modern web development
 ## 🛠️ Technology Stack
 
 ### Frontend Framework
-- **[Next.js 14+](https://nextjs.org/)** - React framework with App Router
+- **[Next.js 16](https://nextjs.org/)** - React framework with App Router
 - **[React 18](https://reactjs.org/)** - Component-based UI library
 - **[TypeScript](https://www.typescriptlang.org/)** - Static type checking and enhanced developer experience
 
@@ -84,11 +83,7 @@ portfolio/
 │   │   │   └── chatbot/    # Interactive chatbot
 │   │   ├── layout/         # Layout components
 │   │   │   ├── footer.tsx  # Footer component
-│   │   │   ├── FuturisticNavbar.tsx  # Original futuristic navbar
-│   │   │   ├── QuantumNavbar.tsx     # Quantum-themed navbar
-│   │   │   ├── CyberpunkNavbar.tsx    # Cyberpunk neon grid navbar
-│   │   │   ├── MinimalistNavbar.tsx   # Clean minimalist navbar
-│   │   │   └── HiddenNavbar.tsx      # Hidden navbar with welcome message
+│   │   │   └── BottomNav.tsx   # Responsive navigation dock
 │   │   ├── theme/          # Theme-related components
 │   │   └── ui/             # Reusable UI components
 │   ├── constants/           # Project and data constants
@@ -108,11 +103,7 @@ portfolio/
 ## 🎨 Component Showcase
 
 ### 🧭 Navigation Components
-- **FuturisticNavbar** - Original futuristic design with animated particles
-- **HiddenNavbar** - Hidden navbar with welcome message and scroll behavior
-- **QuantumNavbar** - Quantum-themed with glowing effects
-- **CyberpunkNavbar** - Neon grid cyberpunk aesthetic
-- **MinimalistNavbar** - Clean, minimal design
+- **BottomNav** — Responsive section navigation with active-section tracking.
 
 ### 💫 Hero Section
 - **ModernHero** - Dynamic background with floating elements and interactive terminal
@@ -122,8 +113,8 @@ portfolio/
 
 ### 🎯 Skills & Projects
 - **CombinedSkills** - Tabbed interface with technology icons and search
-- **SmallProjectsView** - Carousel display with auto-play functionality
-- **CombinedProjects** - Grid/carousel toggle with 3D effects
+- **ProjectsSection** - Filterable project index and detailed showcase
+- **Project previews** - Screenshots, technology tags, and source/demo links
 - **Interactive filtering** and category organization
 
 ### 📚 Education & About
@@ -207,19 +198,9 @@ yarn start
 2. **Add Technology Icons** - Update the icon mappings in the same file
 3. **Customize Colors** - Modify Tailwind color scheme in `tailwind.config.ts`
 
-### Changing Navigation Theme
-The project includes **5 different navbar designs** that can be easily switched:
-
-1. **FuturisticNavbar** - Original design with particle effects
-2. **QuantumNavbar** - Quantum-themed with glowing elements
-3. **CyberpunkNavbar** - Neon grid cyberpunk aesthetic
-4. **MinimalistNavbar** - Clean, minimal design
-5. **HiddenNavbar** - Hidden navbar with welcome message
-
-**To switch themes:** Update the import in your main page:
-```typescript
-import Header from "@/components/layout/[ThemeName]Navbar";
-```
+### Navigation
+The portfolio uses the responsive `BottomNav` dock in
+`src/components/layout/BottomNav.tsx`. Edit its items to change section links.
 
 ### Customizing Colors
 Edit the color scheme in `tailwind.config.ts`:

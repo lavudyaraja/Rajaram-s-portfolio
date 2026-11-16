@@ -97,27 +97,6 @@ export class ChatbotService {
     return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
   }
 
-  private cacheKey(messages: ChatMessage[]) {
-    const last = [...messages].reverse().find((m) => m.role === "user");
-    return last ? btoa(encodeURIComponent(last.content.toLowerCase().trim())) : "";
-  }
-
-  private getCached(key: string): string | null {
-    const entry = this.messageCache.get(key);
-    if (!entry) return null;
-    if (Date.now() - entry.timestamp > this.CACHE_TTL) {
-      this.messageCache.delete(key);
-      return null;
-    }
-    entry.hits++;
-    this.analytics.cacheHits++;
-    return entry.response;
-  }
-
-  private setCached(key: string, response: string) {
-    this.messageCache.set(key, { response, timestamp: Date.now(), hits: 0 });
-  }
-
   private startCacheCleanup() {
     setInterval(() => {
       const now = Date.now();

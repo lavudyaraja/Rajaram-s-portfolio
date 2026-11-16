@@ -1,8 +1,8 @@
-import type { IconType } from "react-icons";
-import { DatabaseZap, FileSearch, Grid3X3, Network, ScanEye } from "lucide-react";
 import { SKILLS } from "@/data/skills";
-import { VscVscode } from "react-icons/vsc";
+import { DatabaseZap, FileSearch, Grid3X3, Network, ScanEye } from "lucide-react";
+import type { IconType } from "react-icons";
 import { SiBootstrap, SiCanva, SiClaude, SiCss, SiDocker, SiFastapi, SiFigma, SiFlask, SiGit, SiGithub, SiHtml5, SiHuggingface, SiJavascript, SiKeras, SiLinux, SiMongodb, SiMysql, SiN8N, SiNextdotjs, SiNodedotjs, SiNpm, SiNumpy, SiOpenai, SiOpencv, SiPandas, SiPostgresql, SiPostman, SiPrisma, SiPython, SiPytorch, SiReact, SiRedis, SiSass, SiScikitlearn, SiSqlite, SiTailwindcss, SiTensorflow, SiTypescript, SiYarn } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 // Brand marks for products; individual concept symbols for methods without a logo.
 function localMark(name: string): IconType {

@@ -1,13 +1,13 @@
 "use client";
 
-import Image from "next/image";
-import { portfolioBody as bodyFont, portfolioDisplay as displayFont } from "@/lib/fonts";
-import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BrainCircuit, Briefcase, Code2, Download, Github, Linkedin, MapPin, Youtube } from "lucide-react";
-import type { PointerEvent } from "react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
-import styles from "./Hero.module.css";
+import { portfolioBody as bodyFont, portfolioDisplay as displayFont } from "@/lib/fonts";
+import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BrainCircuit, Briefcase, Code2, Download, Github, Linkedin, MapPin, Youtube } from "lucide-react";
+import Image from "next/image";
+import type { PointerEvent } from "react";
 import FlowGlobes from "./FlowGlobes";
+import styles from "./Hero.module.css";
 
 
 const SOCIALS = [

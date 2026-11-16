@@ -1,7 +1,7 @@
 "use client";
 
 import ProjectSparkles from "@/components/home/projects/ProjectSparkles";
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // ─── Theme config ───────────────────────────────────────────────────────────
 type Theme = "green" | "pink" | "blue" | "purple";

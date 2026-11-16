@@ -1,17 +1,23 @@
 "use client";
 
-import {
-  Mail, Phone, MessageCircle, Calendar,
-  Github, Linkedin, Twitter, Youtube, Briefcase,
-  ArrowUpRight, MapPin, Clock, CheckCircle,
-  Zap, Terminal, Send, ChevronRight,
-  Globe, Copy, ExternalLink, Coffee,
-  Users, Code2, GitCommit, Star
-} from "lucide-react";
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { PROFILE } from "@/data/profile";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import {
+  ArrowUpRight,
+  Calendar,
+  CheckCircle,
+  ChevronRight,
+  Clock,
+  Coffee,
+  Copy, ExternalLink,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Zap
+} from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import styles from "./ContactCTA.module.css";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────

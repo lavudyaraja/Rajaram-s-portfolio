@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
 import { POSTS, readingTime } from "@/data/blog";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import styles from "./article.module.css";
 
 export function generateStaticParams() {

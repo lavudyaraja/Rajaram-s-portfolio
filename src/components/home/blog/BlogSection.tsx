@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, ArrowRight, BookOpen } from "lucide-react";
-import ArticleVisual from "./ArticleVisual";
-import { motion, useReducedMotion } from "motion/react";
 import { POSTS, readingTime } from "@/data/blog";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { useState } from "react";
+import ArticleVisual from "./ArticleVisual";
 import styles from "./BlogSection.module.css";
 
 const topics = ["All articles", "Frontend", "AI & backend"] as const;

@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Download, Sparkles, Video } from "lucide-react";
 import { EXPERIENCE, PROFILE } from "@/data/profile";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Download, Sparkles, Video } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useRef, type PointerEvent } from "react";
 import styles from "./Experience.module.css";
 
 const WORK_TYPES = [

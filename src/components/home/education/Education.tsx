@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap, MapPin, School, University } from "lucide-react";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { ArrowDownRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap, MapPin, School, University } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import styles from "./Education.module.css";
 
 const COURSEWORK = ["Data Structures & Algorithms", "Machine Learning", "Web Development", "Database Management Systems", "Software Engineering", "Computer Networks", "Artificial Intelligence"];

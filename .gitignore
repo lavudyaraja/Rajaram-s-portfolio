@@ -58,10 +58,12 @@ coverage
 *.min.js
 *.min.css
 
-# Package lock files
-package-lock.json
+# Keep the npm lockfile versioned for reproducible installs.
 yarn.lock
 pnpm-lock.yaml
 
 # Vite
 .vite
+# Local redesign backups and TypeScript build cache
+.codex-backups/
+*.tsbuildinfo

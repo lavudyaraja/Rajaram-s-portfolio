@@ -1,48 +1,32 @@
 'use client'
 
-import { PROJECTS } from "@/data/projects";
 import { EXPERIENCE } from "@/data/profile";
-import { useState } from "react";
-import { 
-  Download, 
-  Mail, 
-  Award, 
-  Briefcase, 
-  GraduationCap, 
-  User, 
-  Code, 
-  Globe, 
-  Zap, 
-  ArrowRight,
-  Github,
-  Linkedin,
-  Twitter,
-  MapPin,
+import { PROJECTS } from "@/data/projects";
+import {
+  Award,
+  Brain,
+  Briefcase,
   Calendar,
   CheckCircle,
+  Code,
+  Download,
   ExternalLink,
-  Star,
-  Database,
-  Server,
+  Github,
+  Globe,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
   Palette,
-  Brain,
-  Menu,
-  X
+  Server,
+  Star,
+  Twitter,
+  User,
+  Zap
 } from "lucide-react";
+import { useState } from "react";
 
-// Skills with their respective icons
-const skillIcons = {
-  "React": "⚛️",
-  "TypeScript": "🔷", 
-  "Node.js": "🟢",
-  "Python": "🐍",
-  "Machine Learning": "🤖",
-  "Tailwind CSS": "🎨",
-  "JavaScript": "📜",
-  "HTML": "🌐",
-};
-
-const getSkillIcon = (skillName: any) => {
+const getSkillIcon = (skillName: string) => {
   // Custom React icons for better visual appeal
   const iconMap: { [key: string]: React.ReactNode } = {
     "React": <div className="w-6 h-6 text-cyan-700"></div>,

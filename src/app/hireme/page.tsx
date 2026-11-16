@@ -1,19 +1,43 @@
 "use client";
 
+import { SKILL_ICONS } from "@/components/home/skills/SkillIcons";
+import { PROJECTS } from "@/data/projects";
+import { GraduationCap, Grid3X3, Network, Workflow } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiSpringboot, SiVercel } from "react-icons/si";
-import { Network, Grid3X3, Workflow } from "lucide-react";
-import { SKILL_ICONS } from "@/components/home/skills/SkillIcons";
 import styles from "./hireme.module.css";
-import { PROJECTS } from "@/data/projects";
 
 import {
-  ArrowUpRight, Download, Mail, Github, Linkedin, Twitter,
-  Zap, Brain, Code2, Server, GitCommit, Star, Award,
-  CheckCircle, Clock, Rocket, Users, Target, Layers,
-  Terminal, Database, Globe, Shield, TrendingUp,
-  MessageSquare, Calendar, MapPin, Coffee, ChevronRight,
-  Flame, Package, Cpu, Eye, HeartHandshake
+  ArrowUpRight,
+  Award,
+  Brain,
+  CheckCircle, Clock,
+  Code2,
+  Coffee,
+  Cpu,
+  Database,
+  Download,
+  Eye,
+  Flame,
+  GitCommit,
+  Github,
+  Globe,
+  HeartHandshake,
+  Layers,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Package,
+  Rocket,
+  Server,
+  Shield,
+  Star,
+  Target,
+  TrendingUp,
+  Twitter,
+  Users,
+  Zap
 } from "lucide-react";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -124,15 +148,6 @@ const SOCIALS = [
 ];
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-
-function GraduationCap(props: any) {
-  return (
-    <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-      <path d="M6 12v5c3 3 9 3 12 0v-5" />
-    </svg>
-  );
-}
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 

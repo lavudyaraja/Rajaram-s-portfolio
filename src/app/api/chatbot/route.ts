@@ -1,8 +1,8 @@
 // app/api/chatbot/route.ts
-import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
-import { PROFILE, EXPERIENCE } from "@/data/profile";
+import { EXPERIENCE, PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import Groq from "groq-sdk";
+import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
 
     const prepared = [
       { role: "system" as const, content: SYSTEM_PROMPT },
-      ...messages.map((m: any) => ({
+      ...messages.map((m: { role: string; content: string }) => ({
         role:    m.role    as "user" | "assistant",
         content: m.content as string,
       })),
@@ -231,16 +231,17 @@ export async function POST(req: NextRequest) {
       responseTime: Date.now() - t0,
       tokensUsed:   completion.usage?.total_tokens ?? 0,
     });
-  } catch (err: any) {
-    console.error("[chatbot API]", { status: err?.status, code: err?.error?.error?.code ?? err?.error?.code, type: err?.name });
+  } catch (err: unknown) {
+    const status = err instanceof Groq.APIError ? err.status : undefined;
+    console.error("[chatbot API]", { status, type: err instanceof Error ? err.name : "UnknownError" });
 
-    if (err?.message?.includes("rate limit") || err?.status === 429) {
+    if ((err instanceof Error && err.message.includes("rate limit")) || status === 429) {
       return NextResponse.json(
         { error: "Rate limit reached — please try again in a moment." },
         { status: 429 }
       );
     }
-    if (err?.status === 401 || err?.status === 403 || err?.status === 404) {
+    if (status === 401 || status === 403 || status === 404) {
       return NextResponse.json({ error: "The AI assistant is temporarily unavailable. Please contact codeml862@gmail.com." }, { status: 503 });
     }
     return NextResponse.json(

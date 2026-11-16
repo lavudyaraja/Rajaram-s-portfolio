@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { Braces, MousePointer2, Server } from "lucide-react";
 import { useInView, useReducedMotion } from "motion/react";
-import { Server, Braces, MousePointer2 } from "lucide-react";
+import { useRef } from "react";
 import styles from "./BlogSection.module.css";
 
 export default function ArticleVisual() {

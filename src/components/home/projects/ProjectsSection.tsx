@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Github, ArrowRight, Printer, Video, Workflow, Layers, Code2 } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { ArrowRight, ArrowUpRight, Code2, Github, Layers, Printer, Video, Workflow } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import { useState, type CSSProperties } from "react";
 import styles from "./ProjectsSection.module.css";
 
 const names: Record<string, string> = {

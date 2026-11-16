@@ -1,6 +1,6 @@
-import { ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Mail, Play, Sparkles } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { ArrowDownRight, ArrowUpRight, BrainCircuit, Code2, Mail, Play, Sparkles } from "lucide-react";
 import styles from "./AboutPreview.module.css";
 
 const FOCUS_AREAS = [

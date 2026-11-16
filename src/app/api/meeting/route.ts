@@ -10,9 +10,9 @@
 //                    Generate at: Google Account → Security → 2-Step Verification → App passwords
 //   RAJARAM_EMAIL  — Rajaram's inbox (codeml862@gmail.com)
 
+import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import fs from "fs";
 import path from "path";
 
 export const dynamic = "force-dynamic";

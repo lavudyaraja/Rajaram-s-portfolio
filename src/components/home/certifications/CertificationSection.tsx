@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { Award, ArrowUpRight, ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
-import { motion, useInView, useReducedMotion } from "motion/react";
-import useEmblaCarousel from "embla-carousel-react";
 import { CERTS } from "@/data/certifications";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import useEmblaCarousel from "embla-carousel-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Maximize2, X } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import styles from "./CertificationSection.module.css";
 
 export default function Certifications() {

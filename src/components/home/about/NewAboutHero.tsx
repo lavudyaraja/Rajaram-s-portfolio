@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { PROJECTS } from "@/data/projects";
 import ProjectSparkles from "@/components/home/projects/ProjectSparkles";
-import { Download, ArrowRight, MessageCircle, Github, Linkedin, Twitter, Sun, Moon } from "lucide-react";
+import { PROJECTS } from "@/data/projects";
+import { ArrowRight, Download, Github, Linkedin, MessageCircle, Sun, Twitter } from "lucide-react";
+import React, { useEffect, useState } from "react";
 
 /* ──────────────────────────────────────────────────────────── */
 /* Sparkles                                                      */

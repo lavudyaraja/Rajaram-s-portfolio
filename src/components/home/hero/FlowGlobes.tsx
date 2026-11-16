@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import { useInView, useReducedMotion } from "motion/react";
+import { useRef } from "react";
 import styles from "./Hero.module.css";
 
 export default function FlowGlobes() {

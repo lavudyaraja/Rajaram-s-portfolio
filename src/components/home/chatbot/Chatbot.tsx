@@ -1,20 +1,39 @@
 "use client";
 import positionStyles from "./ChatbotPosition.module.css";
 
-import { useState, useRef, useEffect, useCallback } from "react";
-import {
-  MessageCircle, Send, X, Bot, User, Trash2,
-  RefreshCw, MoreVertical, TrendingUp, Calendar,
-  Github, Mail, FileText, ArrowUpRight, Zap,
-  Minimize2, Maximize2, Globe, Shield, Clock,
-  ChevronRight, Phone, BookOpen, Code2, Star,
-  AlertCircle, CheckCircle2, ExternalLink, Copy
-} from "lucide-react";
 import {
   chatbotService,
-  createUserMessage,
-  createAssistantMessage
+  createAssistantMessage,
+  createUserMessage
 } from "@/lib/chatbot";
+import {
+  AlertCircle,
+  Bot,
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Code2,
+  Copy,
+  ExternalLink,
+  FileText,
+  Globe,
+  Mail,
+  Maximize2,
+  MessageCircle,
+  Minimize2,
+  MoreVertical,
+  RefreshCw,
+  Send,
+  Shield,
+  Star,
+  Trash2,
+  TrendingUp,
+  User,
+  X,
+  Zap
+} from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -156,8 +175,8 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
       if (!res.ok) throw new Error(data.error || "Request failed");
       setBookId(data.id || "");
       setStep("done");
-    } catch (e: any) {
-      setErrMsg(e.message || "Something went wrong. Please try again.");
+    } catch (e: unknown) {
+      setErrMsg(e instanceof Error ? e.message : "Something went wrong. Please try again.");
       setStep("error");
     }
   };
@@ -427,7 +446,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
     } else {
       setUnread(0);
     }
-  }, [messages]);
+  }, [messages, open]);
 
   const toggle = useCallback(() => {
     setOpen((p) => !p);

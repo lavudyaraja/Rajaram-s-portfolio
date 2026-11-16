@@ -1,17 +1,17 @@
 'use client'
 
-import Hero from '@/components/home/hero/Hero'
 import AboutPreview from '@/components/home/about/AboutPreview'
-import CombinedSkills from '@/components/home/skills/CombinedSkills'
-import ProjectsSection from '@/components/home/projects/ProjectsSection'
 import BlogSection from '@/components/home/blog/BlogSection'
 import CertificationSectionPage from '@/components/home/certifications/CertificationSection'
-import Education from '@/components/home/education/Education'
+import Chatbot from '@/components/home/chatbot/Chatbot'
 import ContactCTA from '@/components/home/contact/ContactCTA'
+import Education from '@/components/home/education/Education'
 import Experience from '@/components/home/experience/Experience'
-import Footer from '@/components/layout/footer';
-import Chatbot from '@/components/home/chatbot/Chatbot';
-import BottomNav from '@/components/layout/BottomNav';
+import Hero from '@/components/home/hero/Hero'
+import ProjectsSection from '@/components/home/projects/ProjectsSection'
+import CombinedSkills from '@/components/home/skills/CombinedSkills'
+import BottomNav from '@/components/layout/BottomNav'
+import Footer from '@/components/layout/footer'
 
 export default function HomePage() {
   return (
