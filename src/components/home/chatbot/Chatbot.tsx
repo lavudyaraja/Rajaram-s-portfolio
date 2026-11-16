@@ -1,4 +1,5 @@
 "use client";
+import positionStyles from "./ChatbotPosition.module.css";
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import {
@@ -36,37 +37,37 @@ const QUICK_ACTIONS = [
   {
     label: "Schedule a Call",
     icon: Calendar,
-    accent: "text-lime-400",
+    accent: "text-lime-700",
     prompt: "I'd like to schedule a meeting with Rajaram.",
   },
   {
     label: "View Projects",
     icon: Code2,
-    accent: "text-sky-400",
+    accent: "text-sky-700",
     prompt: "Tell me about Rajaram's best projects and what he has built.",
   },
   {
     label: "Skills & Stack",
     icon: Zap,
-    accent: "text-violet-400",
+    accent: "text-violet-700",
     prompt: "What are Rajaram's technical skills and tech stack?",
   },
   {
     label: "Download Resume",
     icon: FileText,
-    accent: "text-orange-400",
+    accent: "text-orange-700",
     prompt: "How can I download Rajaram's resume?",
   },
   {
     label: "Hire Rajaram",
     icon: Star,
-    accent: "text-emerald-400",
+    accent: "text-emerald-700",
     prompt: "I'm interested in hiring Rajaram. What's the best way to get in touch?",
   },
   {
     label: "Site Navigation",
     icon: Globe,
-    accent: "text-pink-400",
+    accent: "text-pink-700",
     prompt: "Can you guide me through this portfolio website?",
   },
 ];
@@ -92,7 +93,7 @@ function renderWithLinks(text: string) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-0.5 text-lime-400 underline underline-offset-2 hover:text-lime-300 transition-colors"
+          className="inline-flex items-center gap-0.5 text-lime-700 underline underline-offset-2 hover:text-lime-700 transition-colors"
         >
           {part}
           <ExternalLink size={10} className="shrink-0" />
@@ -114,12 +115,12 @@ function CopyButton({ text }: { text: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-zinc-800"
+      className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-md hover:bg-slate-200"
       title="Copy"
     >
       {copied
-        ? <CheckCircle2 size={11} className="text-lime-400" />
-        : <Copy size={11} className="text-zinc-600" />
+        ? <CheckCircle2 size={11} className="text-lime-700" />
+        : <Copy size={11} className="text-slate-600" />
       }
     </button>
   );
@@ -166,24 +167,24 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
     return (
       <div className="flex flex-col items-center gap-4 py-8 px-6 text-center">
         <div className="w-12 h-12 bg-lime-400/10 border border-lime-500/20 rounded-2xl flex items-center justify-center">
-          <CheckCircle2 size={22} className="text-lime-400" />
+          <CheckCircle2 size={22} className="text-lime-700" />
         </div>
         <div>
-          <p className="font-bold text-white text-sm">Meeting request sent!</p>
-          <p className="font-mono text-xs text-zinc-500 mt-1.5 leading-6">
-            Confirmation emails sent to <span className="text-lime-400">{email}</span>
+          <p className="font-bold text-slate-900 text-sm">Meeting request sent!</p>
+          <p className="font-mono text-xs text-slate-600 mt-1.5 leading-6">
+            Confirmation emails sent to <span className="text-lime-700">{email}</span>
             <br />and to Rajaram. He'll confirm within 24 hrs.
           </p>
         </div>
         {bookingId && (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 w-full">
-            <p className="font-mono text-xs text-zinc-600">Booking ID</p>
-            <p className="font-mono text-xs text-zinc-300 mt-0.5">{bookingId}</p>
+          <div className="bg-slate-100 border border-slate-200 rounded-xl px-4 py-2 w-full">
+            <p className="font-mono text-xs text-slate-600">Booking ID</p>
+            <p className="font-mono text-xs text-slate-700 mt-0.5">{bookingId}</p>
           </div>
         )}
         <div className="flex gap-2 w-full">
           <a href="https://calendly.com/raja" target="_blank" rel="noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 font-mono text-xs transition-all duration-200">
+            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 font-mono text-xs transition-all duration-200">
             Calendly <ExternalLink size={10} />
           </a>
           <button onClick={onClose}
@@ -200,15 +201,15 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
     return (
       <div className="flex flex-col items-center gap-4 py-8 px-6 text-center">
         <div className="w-12 h-12 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center justify-center">
-          <AlertCircle size={22} className="text-red-400" />
+          <AlertCircle size={22} className="text-red-700" />
         </div>
         <div>
-          <p className="font-bold text-white text-sm">Something went wrong</p>
-          <p className="font-mono text-xs text-zinc-500 mt-1.5 leading-6">{errMsg}</p>
+          <p className="font-bold text-slate-900 text-sm">Something went wrong</p>
+          <p className="font-mono text-xs text-slate-600 mt-1.5 leading-6">{errMsg}</p>
         </div>
         <div className="flex gap-2 w-full">
           <button onClick={() => setStep("details")}
-            className="flex-1 py-2.5 rounded-xl border border-zinc-800 hover:border-zinc-700 text-zinc-400 font-mono text-xs transition-all duration-200">
+            className="flex-1 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-700 font-mono text-xs transition-all duration-200">
             Try again
           </button>
           <a href="mailto:codeml862@gmail.com"
@@ -225,10 +226,10 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
     return (
       <div className="flex flex-col items-center gap-4 py-10 px-6 text-center">
         <div className="w-12 h-12 bg-lime-400/10 border border-lime-500/20 rounded-2xl flex items-center justify-center">
-          <RefreshCw size={20} className="text-lime-400 animate-spin" />
+          <RefreshCw size={20} className="text-lime-700 animate-spin" />
         </div>
-        <p className="font-mono text-xs text-zinc-400">Sending your request…</p>
-        <p className="font-mono text-xs text-zinc-600">Emails going to you and Rajaram</p>
+        <p className="font-mono text-xs text-slate-700">Sending your request…</p>
+        <p className="font-mono text-xs text-slate-600">Emails going to you and Rajaram</p>
       </div>
     );
   }
@@ -239,12 +240,12 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="h-px w-4 bg-lime-400" />
-          <span className="font-mono text-xs text-zinc-600 uppercase tracking-widest">
+          <span className="font-mono text-xs text-slate-600 uppercase tracking-widest">
             {step === "choose" ? "Step 1 — Pick a Slot" : "Step 2 — Your Details"}
           </span>
         </div>
         <button onClick={onClose}
-          className="p-1.5 rounded-lg hover:bg-zinc-800 text-zinc-600 hover:text-zinc-300 transition-colors">
+          className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 hover:text-slate-700 transition-colors">
           <X size={13} />
         </button>
       </div>
@@ -252,7 +253,7 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
       {/* ── Step 1: Slot picker ── */}
       {step === "choose" && (
         <>
-          <p className="font-mono text-xs text-zinc-500">
+          <p className="font-mono text-xs text-slate-600">
             Available slots (IST timezone):
           </p>
           <div className="space-y-2">
@@ -260,8 +261,8 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
               <button key={s} onClick={() => setSlot(s)}
                 className={`w-full text-left px-4 py-3 rounded-xl border font-mono text-xs transition-all duration-200 flex items-center justify-between ${
                   slot === s
-                    ? "bg-lime-400/10 border-lime-500/30 text-lime-400"
-                    : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                    ? "bg-lime-400/10 border-lime-500/30 text-lime-700"
+                    : "bg-slate-100 border-slate-200 text-slate-700 hover:border-slate-300 hover:text-slate-900"
                 }`}>
                 <span><Clock size={11} className="inline mr-2 opacity-50" />{s}</span>
                 {slot === s && <CheckCircle2 size={13} />}
@@ -271,11 +272,11 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
           <button
             onClick={() => slot && setStep("details")}
             disabled={!slot}
-            className="w-full py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 disabled:bg-zinc-800 disabled:text-zinc-600 text-black font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2">
+            className="w-full py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 disabled:bg-slate-200 disabled:text-slate-600 text-black font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2">
             Continue <ChevronRight size={13} />
           </button>
           <a href="https://calendly.com/raja" target="_blank" rel="noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-zinc-800 hover:border-zinc-700 text-zinc-500 hover:text-zinc-200 font-mono text-xs transition-all duration-200">
+            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-slate-900 font-mono text-xs transition-all duration-200">
             Or book on Calendly <ExternalLink size={11} />
           </a>
         </>
@@ -284,9 +285,9 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
       {/* ── Step 2: Details form ── */}
       {step === "details" && (
         <>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 flex items-center gap-2">
-            <Clock size={11} className="text-lime-400 shrink-0" />
-            <span className="font-mono text-xs text-zinc-400">{slot}</span>
+          <div className="bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center gap-2">
+            <Clock size={11} className="text-lime-700 shrink-0" />
+            <span className="font-mono text-xs text-slate-700">{slot}</span>
           </div>
 
           <div className="space-y-3">
@@ -296,51 +297,51 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
               { label: "Meeting Title *",  val: title,   set: setTitle,   ph: "e.g. Discussing ML role",       type: "text"  },
             ].map(({ label, val, set, ph, type }) => (
               <div key={label}>
-                <label className="font-mono text-xs text-zinc-600 block mb-1.5">{label}</label>
+                <label className="font-mono text-xs text-slate-600 block mb-1.5">{label}</label>
                 <input
                   type={type}
                   value={val}
                   onChange={(e) => set(e.target.value)}
                   placeholder={ph}
-                  className="w-full bg-zinc-900 border border-zinc-800 focus:border-lime-500/50 rounded-xl px-3 py-2.5 font-mono text-xs text-zinc-200 placeholder-zinc-700 focus:outline-none transition-colors"
+                  className="w-full bg-slate-100 border border-slate-200 focus:border-lime-500/50 rounded-xl px-3 py-2.5 font-mono text-xs text-slate-900 placeholder-slate-300 focus:outline-none transition-colors"
                 />
               </div>
             ))}
 
             <div>
-              <label className="font-mono text-xs text-zinc-600 block mb-1.5">
-                Message <span className="text-zinc-700">(optional)</span>
+              <label className="font-mono text-xs text-slate-600 block mb-1.5">
+                Message <span className="text-slate-500">(optional)</span>
               </label>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Anything you'd like Rajaram to know beforehand…"
                 rows={2}
-                className="w-full bg-zinc-900 border border-zinc-800 focus:border-lime-500/50 rounded-xl px-3 py-2.5 font-mono text-xs text-zinc-200 placeholder-zinc-700 focus:outline-none resize-none transition-colors"
+                className="w-full bg-slate-100 border border-slate-200 focus:border-lime-500/50 rounded-xl px-3 py-2.5 font-mono text-xs text-slate-900 placeholder-slate-300 focus:outline-none resize-none transition-colors"
               />
             </div>
           </div>
 
           {errMsg && (
             <div className="flex items-center gap-2 bg-red-500/8 border border-red-500/20 rounded-xl px-3 py-2.5">
-              <AlertCircle size={11} className="text-red-400 shrink-0" />
-              <p className="font-mono text-xs text-red-400">{errMsg}</p>
+              <AlertCircle size={11} className="text-red-700 shrink-0" />
+              <p className="font-mono text-xs text-red-700">{errMsg}</p>
             </div>
           )}
 
-          <p className="font-mono text-xs text-zinc-600 leading-5">
+          <p className="font-mono text-xs text-slate-600 leading-5">
             Confirmation emails will be sent to your inbox and to Rajaram.
           </p>
 
           <div className="flex gap-2">
             <button onClick={() => setStep("choose")}
-              className="flex-1 py-2.5 rounded-xl border border-zinc-800 hover:border-zinc-700 text-zinc-500 hover:text-zinc-200 font-mono text-xs transition-all duration-200">
+              className="flex-1 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-slate-900 font-mono text-xs transition-all duration-200">
               ← Back
             </button>
             <button
               onClick={handleConfirm}
               disabled={!name.trim() || !email.trim() || !title.trim()}
-              className="flex-1 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 disabled:bg-zinc-800 disabled:text-zinc-600 text-black font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2">
+              className="flex-1 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 disabled:bg-slate-200 disabled:text-slate-600 text-black font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2">
               <Mail size={12} /> Send Request
             </button>
           </div>
@@ -544,7 +545,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
       <button
         onClick={toggle}
         aria-label="Open Rajaram's AI Assistant"
-        className="fixed bottom-6 right-6 z-50"
+        className={`${positionStyles.position} fixed bottom-6 right-6 z-50`}
       >
         <div className="relative">
           {pulse && (
@@ -556,7 +557,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
           {/* Unread */}
           {unread > 0 && (
             <div className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center border-2 border-black z-10">
-              <span className="text-white text-xs font-black">{unread}</span>
+              <span className="text-slate-900 text-xs font-black">{unread}</span>
             </div>
           )}
           {/* Online dot */}
@@ -569,28 +570,28 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
   // ── Chat window ──────────────────────────────────────────────────────────────
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 ${W} flex flex-col transition-all duration-300`}
+      className={`${positionStyles.position} fixed bottom-6 right-6 z-50 ${W} flex flex-col transition-all duration-300`}
       style={{ maxWidth: "calc(100vw - 1.5rem)" }}
     >
       <div
-        className={`bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col shadow-2xl shadow-black/60 ${H} transition-all duration-300`}
+        className={`bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden flex flex-col shadow-2xl shadow-black/60 ${H} transition-all duration-300`}
       >
         {/* ── Header ── */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-900 bg-zinc-900/60 shrink-0">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-100/60 shrink-0">
           <div className="flex items-center gap-3">
             <div className="relative shrink-0">
               <div className="w-9 h-9 bg-lime-400 rounded-xl flex items-center justify-center">
                 <span className="font-black text-xs text-black">LR</span>
               </div>
-              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-zinc-950" />
+              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-slate-200" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm leading-none">
+              <p className="font-bold text-slate-900 text-sm leading-none">
                 Rajaram's Assistant
               </p>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <Shield size={9} className="text-lime-400" />
-                <p className="font-mono text-xs text-lime-400">
+                <Shield size={9} className="text-lime-700" />
+                <p className="font-mono text-xs text-lime-700">
                   Portfolio-only · 24/7
                 </p>
               </div>
@@ -604,8 +605,8 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
               title="Schedule a meeting"
               className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs transition-all duration-200 ${
                 showMeeting
-                  ? "bg-lime-400/10 border-lime-500/30 text-lime-400"
-                  : "border-zinc-800 text-zinc-500 hover:border-zinc-600 hover:text-zinc-200"
+                  ? "bg-lime-400/10 border-lime-500/30 text-lime-700"
+                  : "border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900"
               }`}
             >
               <Calendar size={11} />
@@ -614,7 +615,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
 
             <button
               onClick={() => setExpanded((p) => !p)}
-              className="w-7 h-7 rounded-lg hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-200 transition-colors"
+              className="w-7 h-7 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors"
             >
               {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
             </button>
@@ -622,12 +623,12 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setShowMenu((p) => !p)}
-                className="w-7 h-7 rounded-lg hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-200 transition-colors"
+                className="w-7 h-7 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors"
               >
                 <MoreVertical size={13} />
               </button>
               {showMenu && (
-                <div className="absolute right-0 top-9 w-48 bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden z-20 shadow-xl">
+                <div className="absolute right-0 top-9 w-48 bg-slate-100 border border-slate-200 rounded-xl overflow-hidden z-20 shadow-xl">
                   {[
                     {
                       label: showAnalytics ? "Hide Analytics" : "Analytics",
@@ -656,16 +657,16 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
                     <button
                       key={label}
                       onClick={fn}
-                      className="w-full flex items-center gap-2.5 px-4 py-2.5 font-mono text-xs text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors text-left"
+                      className="w-full flex items-center gap-2.5 px-4 py-2.5 font-mono text-xs text-slate-700 hover:bg-slate-200 hover:text-slate-900 transition-colors text-left"
                     >
-                      <Ic size={12} className="text-zinc-600" />
+                      <Ic size={12} className="text-slate-600" />
                       {label}
                     </button>
                   ))}
-                  <div className="border-t border-zinc-800" />
+                  <div className="border-t border-slate-200" />
                   <button
                     onClick={toggle}
-                    className="w-full flex items-center gap-2.5 px-4 py-2.5 font-mono text-xs text-red-400 hover:bg-zinc-800 transition-colors"
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 font-mono text-xs text-red-700 hover:bg-slate-200 transition-colors"
                   >
                     <X size={12} /> Close
                   </button>
@@ -675,7 +676,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
 
             <button
               onClick={toggle}
-              className="w-7 h-7 rounded-lg hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-200 transition-colors"
+              className="w-7 h-7 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors"
             >
               <X size={13} />
             </button>
@@ -684,32 +685,32 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
 
         {/* ── Meeting Panel (overlay) ── */}
         {showMeeting && (
-          <div className="border-b border-zinc-900 bg-zinc-950 shrink-0 max-h-[40vh] overflow-y-auto scrollbar-hide">
+          <div className="border-b border-slate-200 bg-slate-50 shrink-0 max-h-[40vh] overflow-y-auto scrollbar-hide">
             <MeetingPanel onClose={() => setMeeting(false)} />
           </div>
         )}
 
         {/* ── Analytics panel ── */}
         {showAnalytics && analytics && (
-          <div className="border-b border-zinc-900 p-4 bg-zinc-900/30 shrink-0">
+          <div className="border-b border-slate-200 p-4 bg-slate-100/30 shrink-0">
             <div className="flex items-center gap-3 mb-3">
               <div className="h-px w-4 bg-lime-400" />
-              <span className="font-mono text-xs text-zinc-600 uppercase tracking-widest">
+              <span className="font-mono text-xs text-slate-600 uppercase tracking-widest">
                 Session Analytics
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { l: "Messages",  v: String(analytics.totalMessages),                c: "text-white"        },
-                { l: "Cache",     v: analytics.cacheHitRate,                         c: "text-lime-400"     },
-                { l: "Avg Speed", v: analytics.averageResponseTime.toFixed(0) + "ms",c: "text-sky-400"      },
+                { l: "Messages",  v: String(analytics.totalMessages),                c: "text-slate-900"        },
+                { l: "Cache",     v: analytics.cacheHitRate,                         c: "text-lime-700"     },
+                { l: "Avg Speed", v: analytics.averageResponseTime.toFixed(0) + "ms",c: "text-sky-700"      },
               ].map(({ l, v, c }) => (
                 <div
                   key={l}
-                  className="bg-zinc-900 border border-zinc-800 rounded-xl p-2.5 text-center"
+                  className="bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-center"
                 >
                   <p className={`font-black text-sm ${c}`}>{v}</p>
-                  <p className="font-mono text-xs text-zinc-700 mt-0.5">{l}</p>
+                  <p className="font-mono text-xs text-slate-500 mt-0.5">{l}</p>
                 </div>
               ))}
             </div>
@@ -738,7 +739,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
                     className={`relative px-4 py-2.5 rounded-2xl text-xs leading-6 whitespace-pre-wrap ${
                       isUser
                         ? "bg-lime-400 text-black font-medium rounded-br-sm"
-                        : "bg-zinc-900 border border-zinc-800 text-zinc-200 rounded-bl-sm"
+                        : "bg-slate-100 border border-slate-200 text-slate-900 rounded-bl-sm"
                     }`}
                   >
                     {renderWithLinks(msg.content)}
@@ -748,13 +749,13 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
                       </div>
                     )}
                   </div>
-                  <span className="font-mono text-xs text-zinc-700 px-1">
+                  <span className="font-mono text-xs text-slate-500 px-1">
                     {fmt(msg.timestamp)}
                   </span>
                 </div>
                 {isUser && (
-                  <div className="w-7 h-7 bg-zinc-900 border border-zinc-800 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
-                    <User size={13} className="text-zinc-400" />
+                  <div className="w-7 h-7 bg-slate-100 border border-slate-200 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                    <User size={13} className="text-slate-700" />
                   </div>
                 )}
               </div>
@@ -767,7 +768,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
               <div className="w-7 h-7 bg-lime-400 rounded-lg flex items-center justify-center shrink-0">
                 <Bot size={13} className="text-black" />
               </div>
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl rounded-bl-sm px-4 py-3">
+              <div className="bg-slate-100 border border-slate-200 rounded-2xl rounded-bl-sm px-4 py-3">
                 <div className="flex gap-1.5 items-center h-4">
                   {[0, 0.2, 0.4].map((d, j) => (
                     <div
@@ -784,7 +785,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
           {/* Quick actions */}
           {showQuick && messages.length === 1 && (
             <div className="space-y-2 pt-1">
-              <p className="font-mono text-xs text-zinc-600 px-1">
+              <p className="font-mono text-xs text-slate-600 px-1">
                 Quick actions:
               </p>
               <div className="grid grid-cols-2 gap-1.5">
@@ -792,10 +793,10 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
                   <button
                     key={label}
                     onClick={() => handleSend(prompt)}
-                    className="group flex items-center gap-2 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/60 rounded-xl px-3 py-2.5 text-left transition-all duration-200"
+                    className="group flex items-center gap-2 bg-slate-100 border border-slate-200 hover:border-slate-300 hover:bg-slate-200/60 rounded-xl px-3 py-2.5 text-left transition-all duration-200"
                   >
                     <Ic size={11} className={`${accent} shrink-0`} />
-                    <span className="font-mono text-xs text-zinc-500 group-hover:text-zinc-200 transition-colors leading-tight">
+                    <span className="font-mono text-xs text-slate-600 group-hover:text-slate-900 transition-colors leading-tight">
                       {label}
                     </span>
                   </button>
@@ -808,9 +809,9 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
         </div>
 
         {/* ── Input ── */}
-        <div className="border-t border-zinc-900 p-4 bg-zinc-950 shrink-0">
+        <div className="border-t border-slate-200 p-4 bg-slate-50 shrink-0">
           <div className="flex gap-2 items-end">
-            <div className="flex-1 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 focus-within:border-lime-500/50 rounded-xl overflow-hidden transition-colors">
+            <div className="flex-1 bg-slate-100 border border-slate-200 hover:border-slate-300 focus-within:border-lime-500/50 rounded-xl overflow-hidden transition-colors">
               <textarea
                 ref={textareaRef}
                 value={input}
@@ -824,25 +825,23 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
                 placeholder="Ask about skills, projects, or schedule a call…"
                 rows={1}
                 disabled={loading}
-                className="w-full bg-transparent px-4 py-3 font-mono text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none resize-none scrollbar-hide"
+                className="w-full bg-transparent px-4 py-3 font-mono text-xs text-slate-900 placeholder-slate-300 focus:outline-none resize-none scrollbar-hide"
                 style={{ minHeight: 44, maxHeight: 100 }}
               />
             </div>
             <button
               onClick={() => handleSend()}
               disabled={loading || !input.trim()}
-              className="w-10 h-10 bg-lime-400 hover:bg-lime-300 disabled:bg-zinc-800 disabled:text-zinc-600 text-black rounded-xl flex items-center justify-center transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-lime-400/20 shrink-0"
+              className="w-10 h-10 bg-lime-400 hover:bg-lime-300 disabled:bg-slate-200 disabled:text-slate-600 text-black rounded-xl flex items-center justify-center transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-lime-400/20 shrink-0"
             >
               {loading ? (
-                <RefreshCw size={14} className="animate-spin text-zinc-500" />
+                <RefreshCw size={14} className="animate-spin text-slate-600" />
               ) : (
                 <Send size={14} />
               )}
             </button>
           </div>
-          <p className="font-mono text-xs text-zinc-700 mt-2 text-center">
-            ↵ send · ⇧↵ newline · portfolio questions only
-          </p>
+
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import ProjectsPage from '@/components/home/projects/CombinedProjects'
+import ProjectsPage from '@/components/home/projects/ProjectsSection'
 
 export default function Projects() {
   return <ProjectsPage />

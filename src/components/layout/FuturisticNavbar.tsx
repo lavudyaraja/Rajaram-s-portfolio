@@ -2,14 +2,14 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Home, 
-  User, 
-  Brain, 
-  BookOpen, 
-  Award, 
-  Mail, 
-  Maximize, 
+import {
+  Home,
+  User,
+  Brain,
+  BookOpen,
+  Award,
+  Mail,
+  Maximize,
   Minimize,
   Zap,
   Menu,
@@ -47,35 +47,35 @@ const EnhancedFuturisticNavbar: React.FC = () => {
   const router = useRouter();
 
   const navItems: NavItem[] = [
-    { 
-      id: 'home', 
-      name: 'Home', 
-      icon: Home, 
-      neonColor: 'text-pink-400',
+    {
+      id: 'home',
+      name: 'Home',
+      icon: Home,
+      neonColor: 'text-pink-700',
       link: '/',
       description: 'Welcome to my portfolio'
     },
-    { 
-      id: 'about', 
-      name: 'About', 
-      icon: User, 
-      neonColor: 'text-yellow-400',
+    {
+      id: 'about',
+      name: 'About',
+      icon: User,
+      neonColor: 'text-yellow-700',
       link: '#about',
       description: 'Learn more about me'
     },
-    { 
-      id: 'education', 
-      name: 'Education', 
-      icon: GraduationCap, 
-      neonColor: 'text-indigo-400',
+    {
+      id: 'education',
+      name: 'Education',
+      icon: GraduationCap,
+      neonColor: 'text-indigo-700',
       link: '#education',
       description: 'My academic background'
     },
-    { 
-      id: 'skills', 
-      name: 'Skills', 
-      icon: Brain, 
-      neonColor: 'text-cyan-400',
+    {
+      id: 'skills',
+      name: 'Skills',
+      icon: Brain,
+      neonColor: 'text-cyan-700',
       link: '#skills',
       description: 'My technical expertise'
     },
@@ -83,31 +83,31 @@ const EnhancedFuturisticNavbar: React.FC = () => {
       id: 'projects',
       name: 'Projects',
       icon: FolderKanban,
-      neonColor: 'text-green-400',
+      neonColor: 'text-green-700',
       link: '#projects',
       description: 'View my work'
-    },    
-    { 
-      id: 'blog', 
-      name: 'Blog', 
-      icon: BookOpen, 
-      neonColor: 'text-blue-400',
+    },
+    {
+      id: 'blog',
+      name: 'Blog',
+      icon: BookOpen,
+      neonColor: 'text-blue-700',
       link: '#blog',
       description: 'Read my articles'
     },
-    { 
-      id: 'certifications', 
-      name: 'Certifications', 
-      icon: Award, 
-      neonColor: 'text-purple-400',
+    {
+      id: 'certifications',
+      name: 'Certifications',
+      icon: Award,
+      neonColor: 'text-purple-700',
       link: '#certificates',
       description: 'My achievements'
     },
-    { 
-      id: 'contact', 
-      name: 'Contact', 
-      icon: Mail, 
-      neonColor: 'text-orange-400',
+    {
+      id: 'contact',
+      name: 'Contact',
+      icon: Mail,
+      neonColor: 'text-orange-700',
       link: '#contact',
       description: 'Get in touch'
     },
@@ -117,7 +117,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
   useEffect(() => {
     const colors = ['bg-pink-400', 'bg-yellow-400', 'bg-cyan-400', 'bg-blue-400', 'bg-purple-400', 'bg-green-400'];
     const sizes = ['w-0.5 h-0.5', 'w-1 h-1', 'w-1.5 h-1.5'];
-    
+
     const generatedParticles = Array.from({ length: 15 }, (_, i) => ({
       left: `${Math.random() * 100}%`,
       top: `${Math.random() * 100}%`,
@@ -126,7 +126,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
       size: sizes[i % sizes.length],
       color: colors[i % colors.length]
     }));
-    
+
     setParticles(generatedParticles);
   }, []);
 
@@ -135,7 +135,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
     if (typeof window !== 'undefined') {
       const currentPath = window.location.pathname;
       const hash = window.location.hash;
-      
+
       // Check for hash routes first
       if (hash) {
         const matchedItem = navItems.find(item => item.link === hash);
@@ -144,13 +144,13 @@ const EnhancedFuturisticNavbar: React.FC = () => {
           return;
         }
       }
-      
+
       // Check for regular routes
-      const matchedItem = navItems.find(item => 
-        item.link === currentPath || 
+      const matchedItem = navItems.find(item =>
+        item.link === currentPath ||
         (currentPath !== '/' && item.link !== '/' && currentPath.includes(item.link))
       );
-      
+
       if (matchedItem) {
         setActiveItem(matchedItem.id);
       }
@@ -163,7 +163,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
-    
+
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
     };
@@ -173,10 +173,10 @@ const EnhancedFuturisticNavbar: React.FC = () => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    
+
     return () => {
       window.removeEventListener('resize', checkMobile);
     };
@@ -198,7 +198,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
   const handleNavigation = (item: NavItem) => {
     setActiveItem(item.id);
     setIsMobileMenuOpen(false);
-    
+
     // For hash links, scroll to section
     if (item.link.startsWith('#')) {
       const element = document.querySelector(item.link);
@@ -209,7 +209,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
       // For regular routes, use Next.js router
       router.push(item.link);
     }
-    
+
     console.log(`Navigating to: ${item.name} (${item.link})`);
   };
 
@@ -220,8 +220,8 @@ const EnhancedFuturisticNavbar: React.FC = () => {
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
     // You can also emit a theme change event or update a global theme context
-    const themeEvent = new CustomEvent('themeChange', { 
-      detail: { isDarkMode: !isDarkMode } 
+    const themeEvent = new CustomEvent('themeChange', {
+      detail: { isDarkMode: !isDarkMode }
     });
     window.dispatchEvent(themeEvent);
   };
@@ -232,7 +232,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 overflow-hidden">
         {/* Animated Grid */}
         <div className="absolute inset-0 opacity-20">
-          <div 
+          <div
             className={`absolute inset-0 ${!isMobile ? 'animate-pulse' : ''}`}
             style={{
               backgroundImage: `
@@ -253,15 +253,15 @@ const EnhancedFuturisticNavbar: React.FC = () => {
 
       {/* Main Navigation */}
       <nav className={`relative transition-all duration-300 ${
-        isDarkMode 
-          ? 'bg-slate-900/95 border-white/10 shadow-blue-500/10' 
-          : 'bg-white/95 border-slate-200/50 shadow-slate-500/10'
+        isDarkMode
+          ? 'bg-slate-100/95 border-slate-300/10 shadow-blue-500/10'
+          : 'bg-slate-200/95 border-slate-200/50 shadow-slate-500/10'
       } backdrop-blur-2xl border-b shadow-2xl`}>
-        
+
         {/* Desktop & Mobile Header */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
-            
+
             {/* Enhanced Logo */}
             <button
               onClick={() => handleNavigation(navItems[0])}
@@ -270,7 +270,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
             >
               <div className="relative">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center border-2 border-pink-400/50 shadow-lg shadow-pink-500/25 group-hover:scale-110 transition-all duration-300">
-                  <Zap className={`w-5 h-5 sm:w-6 sm:h-6 text-white ${!isMobile ? 'animate-pulse' : ''}`} />
+                  <Zap className={`w-5 h-5 sm:w-6 sm:h-6 text-slate-900 ${!isMobile ? 'animate-pulse' : ''}`} />
                 </div>
                 <div className={`absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-current ${!isMobile ? 'animate-pulse' : ''}`}></div>
               </div>
@@ -279,7 +279,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
                   Lavudya Raja
                 </div>
                 <div className={`text-xs -mt-1 transition-colors duration-300 ${
-                  isDarkMode ? 'text-slate-400' : 'text-slate-600'
+                  isDarkMode ? 'text-slate-700' : 'text-slate-600'
                 }`}>
                   Full Stack Developer
                 </div>
@@ -289,15 +289,15 @@ const EnhancedFuturisticNavbar: React.FC = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex">
               <div className={`transition-all duration-300 ${
-                isDarkMode 
-                  ? 'bg-slate-800/50 border-white/10' 
-                  : 'bg-white/70 border-slate-200/50'
+                isDarkMode
+                  ? 'bg-slate-200/50 border-slate-300/10'
+                  : 'bg-slate-200/70 border-slate-200/50'
               } backdrop-blur-xl border rounded-2xl p-2 shadow-2xl`}>
                 <div className="flex items-center space-x-2">
                   {navItems.map((item) => {
                     const Icon = item.icon;
                     const isActive = activeItem === item.id;
-                    
+
                     return (
                       <div key={item.id} className="relative group">
                         <button
@@ -305,33 +305,33 @@ const EnhancedFuturisticNavbar: React.FC = () => {
                           aria-label={`Navigate to ${item.name}`}
                           className={`
                             relative flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-300 transform hover:scale-105 active:scale-95
-                            ${isActive 
-                              ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/10 border border-pink-400/30 shadow-lg shadow-pink-500/25' 
+                            ${isActive
+                              ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/10 border border-pink-400/30 shadow-lg shadow-pink-500/25'
                               : isDarkMode
-                                ? 'bg-slate-700/30 border border-transparent hover:bg-slate-600/50 hover:border-white/10'
+                                ? 'bg-slate-200/30 border border-transparent hover:bg-slate-600/50 hover:border-slate-300/10'
                                 : 'bg-slate-100/50 border border-transparent hover:bg-slate-200/70 hover:border-slate-300/30'
                             }
                           `}
                         >
-                          <Icon 
+                          <Icon
                             className={`w-5 h-5 transition-all duration-300 ${
-                              isActive 
-                                ? item.neonColor 
+                              isActive
+                                ? item.neonColor
                                 : isDarkMode
-                                  ? 'text-slate-400 group-hover:text-white'
-                                  : 'text-slate-600 group-hover:text-slate-800'
-                            }`} 
+                                  ? 'text-slate-700 group-hover:text-slate-900'
+                                  : 'text-slate-600 group-hover:text-slate-500'
+                            }`}
                           />
                           <span className={`text-sm font-medium transition-all duration-300 ${
-                            isActive 
-                              ? item.neonColor 
+                            isActive
+                              ? item.neonColor
                               : isDarkMode
-                                ? 'text-slate-300 group-hover:text-white'
-                                : 'text-slate-700 group-hover:text-slate-900'
+                                ? 'text-slate-700 group-hover:text-slate-900'
+                                : 'text-slate-500 group-hover:text-slate-500'
                           }`}>
                             {item.name}
                           </span>
-                          
+
                           {/* Active Indicator */}
                           {isActive && (
                             <div className={`absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 ${item.neonColor.replace('text-', 'bg-')} rounded-full ${!isMobile ? 'animate-pulse' : ''}`}></div>
@@ -346,39 +346,39 @@ const EnhancedFuturisticNavbar: React.FC = () => {
 
             {/* Right Side Controls */}
             <div className="flex items-center space-x-2 sm:space-x-3">
-              
+
               {/* Theme Toggle */}
               {/* <button
                 onClick={toggleTheme}
                 aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
                 className={`w-10 h-10 lg:w-11 lg:h-11 rounded-xl transition-all duration-300 hover:scale-110 flex items-center justify-center group ${
-                  isDarkMode 
-                    ? 'bg-slate-800/50 border-white/10 hover:border-yellow-400/50' 
-                    : 'bg-white/70 border-slate-200/50 hover:border-yellow-500/50'
+                  isDarkMode
+                    ? 'bg-slate-200/50 border-slate-300/10 hover:border-yellow-400/50'
+                    : 'bg-slate-200/70 border-slate-200/50 hover:border-yellow-500/50'
                 } border`}
               >
                 {isDarkMode ? (
-                  <Sun className="w-4 h-4 lg:w-5 lg:h-5 text-yellow-400 group-hover:rotate-180 transition-transform duration-500" />
+                  <Sun className="w-4 h-4 lg:w-5 lg:h-5 text-yellow-700 group-hover:rotate-180 transition-transform duration-500" />
                 ) : (
                   <Moon className="w-4 h-4 lg:w-5 lg:h-5 text-blue-600 group-hover:rotate-12 transition-transform duration-300" />
                 )}
               </button> */}
 
               {/* Fullscreen Toggle */}
-              
+
               <button
                 onClick={toggleFullscreen}
                 aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
                 className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg transition-all duration-300 hover:scale-110 flex items-center justify-center group ${
-                  isDarkMode 
-                    ? 'bg-slate-800/50 border-white/10 hover:border-blue-400/50' 
-                    : 'bg-white/70 border-slate-200/50 hover:border-blue-500/50'
+                  isDarkMode
+                    ? 'bg-slate-200/50 border-slate-300/10 hover:border-blue-400/50'
+                    : 'bg-slate-200/70 border-slate-200/50 hover:border-blue-500/50'
                 } border`}
               >
                 {isFullscreen ? (
-                  <Minimize className="w-3 h-3 lg:w-5 lg:h-5 text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+                  <Minimize className="w-3 h-3 lg:w-5 lg:h-5 text-blue-700 group-hover:scale-110 transition-transform duration-300" />
                 ) : (
-                  <Maximize className="w-4 h-4 lg:w-5 lg:h-5 text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+                  <Maximize className="w-4 h-4 lg:w-5 lg:h-5 text-blue-700 group-hover:scale-110 transition-transform duration-300" />
                 )}
               </button>
 
@@ -387,15 +387,15 @@ const EnhancedFuturisticNavbar: React.FC = () => {
                 onClick={toggleMobileMenu}
                 aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
                 className={`lg:hidden w-10 h-10 rounded-xl transition-all duration-300 hover:scale-110 flex items-center justify-center group ${
-                  isDarkMode 
-                    ? 'bg-slate-800/50 border-white/10 hover:border-cyan-400/50' 
-                    : 'bg-white/70 border-slate-200/50 hover:border-cyan-500/50'
+                  isDarkMode
+                    ? 'bg-slate-200/50 border-slate-300/10 hover:border-cyan-400/50'
+                    : 'bg-slate-200/70 border-slate-200/50 hover:border-cyan-500/50'
                 } border`}
               >
                 {isMobileMenuOpen ? (
-                  <X className="w-5 h-5 text-cyan-400 group-hover:rotate-90 transition-transform duration-300" />
+                  <X className="w-5 h-5 text-cyan-700 group-hover:rotate-90 transition-transform duration-300" />
                 ) : (
-                  <Menu className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform duration-300" />
+                  <Menu className="w-5 h-5 text-cyan-700 group-hover:scale-110 transition-transform duration-300" />
                 )}
               </button>
             </div>
@@ -404,17 +404,17 @@ const EnhancedFuturisticNavbar: React.FC = () => {
 
         {/* Enhanced Mobile Menu */}
         <div className={`lg:hidden transition-all duration-500 ease-out ${
-          isMobileMenuOpen 
-            ? 'max-h-screen' 
+          isMobileMenuOpen
+            ? 'max-h-screen'
             : 'max-h-0 overflow-hidden'
         }`}>
           <div className={`transition-all duration-300 border-t ${
-            isDarkMode 
-              ? 'bg-slate-900/95 border-white/5' 
-              : 'bg-white/95 border-slate-200/30'
+            isDarkMode
+              ? 'bg-slate-100/95 border-slate-300/5'
+              : 'bg-slate-200/95 border-slate-200/30'
           } backdrop-blur-2xl`}>
             <div className="max-w-7xl mx-auto px-4 py-6">
-              
+
               {/* Mobile Logo Section */}
               <div className="flex items-center justify-center mb-8 sm:hidden">
                 <div className="text-center">
@@ -422,7 +422,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
                     Lavudya Raja
                   </div>
                   <div className={`text-sm transition-colors duration-300 ${
-                    isDarkMode ? 'text-slate-400' : 'text-slate-600'
+                    isDarkMode ? 'text-slate-700' : 'text-slate-600'
                   }`}>
                     Full Stack Developer
                   </div>
@@ -434,7 +434,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   const isActive = activeItem === item.id;
-                  
+
                   return (
                     <button
                       key={item.id}
@@ -442,50 +442,50 @@ const EnhancedFuturisticNavbar: React.FC = () => {
                       // aria-label={`Navigate to ${item.name}`}
                       className={`
                         relative p-4 rounded-2xl transition-all duration-300 transform active:scale-95 border group min-h-[100px] flex flex-col items-center justify-center
-                        ${isActive 
-                          ? 'bg-gradient-to-br from-pink-500/20 to-purple-500/10 border-pink-400/30 shadow-xl shadow-pink-500/25' 
+                        ${isActive
+                          ? 'bg-gradient-to-br from-pink-500/20 to-purple-500/10 border-pink-400/30 shadow-xl shadow-pink-500/25'
                           : isDarkMode
-                            ? 'bg-slate-800/30 border-white/5 hover:bg-slate-700/50 hover:border-white/10'
+                            ? 'bg-slate-200/30 border-slate-300/5 hover:bg-slate-200/50 hover:border-slate-300/10'
                             : 'bg-slate-50/50 border-slate-200/30 hover:bg-slate-100/70 hover:border-slate-300/50'
                         }
                       `}
                     >
                       <div className="flex flex-col items-center justify-center space-y-3 h-full">
                         <div className={`p-3 rounded-xl transition-all duration-300 ${
-                          isActive 
-                            ? 'bg-pink-500/20' 
+                          isActive
+                            ? 'bg-pink-500/20'
                             : isDarkMode
-                              ? 'bg-slate-700/50 group-hover:bg-slate-600/50'
-                              : 'bg-white/80 group-hover:bg-white'
+                              ? 'bg-slate-200/50 group-hover:bg-slate-600/50'
+                              : 'bg-slate-200/80 group-hover:bg-white'
                         }`}>
-                          <Icon 
+                          <Icon
                             className={`w-6 h-6 transition-all duration-300 ${
-                              isActive 
-                                ? item.neonColor 
+                              isActive
+                                ? item.neonColor
                                 : isDarkMode
-                                  ? 'text-slate-400 group-hover:text-white'
-                                  : 'text-slate-600 group-hover:text-slate-800'
-                            }`} 
+                                  ? 'text-slate-700 group-hover:text-slate-900'
+                                  : 'text-slate-600 group-hover:text-slate-500'
+                            }`}
                           />
                         </div>
                         <div className="text-center">
                           <span className={`text-sm font-medium block leading-tight transition-all duration-300 ${
-                            isActive 
-                              ? item.neonColor 
+                            isActive
+                              ? item.neonColor
                               : isDarkMode
-                                ? 'text-slate-300 group-hover:text-white'
-                                : 'text-slate-700 group-hover:text-slate-900'
+                                ? 'text-slate-700 group-hover:text-slate-900'
+                                : 'text-slate-500 group-hover:text-slate-500'
                           }`}>
                             {item.name}
                           </span>
                           <span className={`text-xs font-mono opacity-70 block mt-1 ${
-                            isDarkMode ? 'text-slate-500' : 'text-slate-500'
+                            isDarkMode ? 'text-slate-600' : 'text-slate-600'
                           }`}>
                             {/* {item.link} */}
                           </span>
                         </div>
                       </div>
-                      
+
                       {/* Active Indicator */}
                       {isActive && (
                         <div className={`absolute top-2 right-2 w-2 h-2 ${item.neonColor.replace('text-', 'bg-')} rounded-full ${!isMobile ? 'animate-pulse' : ''}`}></div>
@@ -537,7 +537,7 @@ const EnhancedFuturisticNavbar: React.FC = () => {
         .animate-float-delayed { animation: float-delayed 8s ease-in-out infinite; }
         .animate-float-slow { animation: float-slow 10s ease-in-out infinite; }
       `}</style>
-      
+
     </div>
   );
 };

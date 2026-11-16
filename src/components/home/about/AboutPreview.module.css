@@ -1,0 +1,61 @@
+.about { scroll-margin-top: 100px; background: #fff; color: #0f172a; }
+.about a { text-decoration: none; }
+.about a:focus-visible { outline: 2px solid #65a30d; outline-offset: 5px; border-radius: 4px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 64px 48px 48px; border-top: 1px solid #f1f5f9; }
+.sectionLabel { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #64748b; }
+.sectionLabel > span { color: #94a3b8; }
+.sectionLabel > svg { margin-left: auto; color: #65a30d; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+.biography { min-width: 0; }
+.heading { margin: -5px 0 24px; font-size: clamp(36px, 4vw, 54px); line-height: 1.08; font-weight: 500; letter-spacing: -.06em; }
+.heading > span { color: #64748b; }
+.story { max-width: 610px; }
+.story p { margin: 0 0 15px; color: #64748b; font-size: 14px; line-height: 1.9; text-wrap: pretty; }
+.story strong { color: #334155; font-weight: 600; }
+.story a { display: inline; font-weight: 600; color: #4d7c0f; text-decoration: underline; text-decoration-color: #d1dfa8; text-underline-offset: 3px; }
+.story a > svg { display: inline; margin-left: 2px; vertical-align: baseline; }
+.story a:hover { text-decoration-color: #65a30d; }
+.focusAreas { min-width: 0; padding-left: 32px; border-left: 1px solid #e2e8f0; }
+.focusLabel { margin: 0 0 8px; font-size: 11px; font-weight: 600; color: #64748b; }
+.focusRow { display: grid; grid-template-columns: 38px minmax(0, 1fr) 18px; align-items: start; gap: 12px; padding: 19px 0; border-bottom: 1px solid #e2e8f0; }
+.focusIcon { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid #e2e8f0; border-radius: 9px; color: #475569; background: white; }
+.focusRow h3 { margin: 0 0 5px; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
+.focusRow p { margin: 0; color: #64748b; font-size: 12px; line-height: 1.75; }
+.detail { display: block; margin-top: 6px; font-size: 10px; line-height: 1.6; color: #64748b; }
+.number { padding-top: 3px; font-size: 10px; color: #94a3b8; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+.contact { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 17px; border-radius: 999px; background: #a3e635; color: #0f172a; font-size: 12px; font-weight: 600; transition: background 180ms; }
+.contact:hover { background: #bef264; }
+.experience { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #475569; font-size: 12px; font-weight: 500; }
+.experience:hover { color: #4d7c0f; }
+.note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 42px; padding: 22px 0 0; border-top: 1px solid #e2e8f0; }
+.noteIntro { display: flex; align-items: center; gap: 13px; }
+.noteIntro > span { font-size: 28px; color: #65a30d; line-height: 1; }
+.note h3 { margin: 0 0 5px; font-size: 12px; font-weight: 600; letter-spacing: -.01em; }
+.note p { margin: 0; color: #64748b; font-size: 11px; line-height: 1.7; }
+.note > a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; font-size: 11px; font-weight: 500; color: #475569; }
+.note > a:hover { color: #4d7c0f; }
+@media (max-width: 1000px) {
+  .container { padding: 52px 32px 40px; }
+  .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .heading { font-size: 39px; }
+}
+@media (max-width: 767px) {
+  .container { padding: 42px 24px 32px; }
+  .sectionLabel { margin-bottom: 28px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .focusAreas { padding-left: 0; border-left: 0; border-top: 1px solid #e2e8f0; padding-top: 22px; }
+  .heading { font-size: clamp(34px, 7vw, 46px); }
+  .story { max-width: none; }
+  .note { margin-top: 30px; }
+}
+@media (max-width: 420px) {
+  .container { padding-right: 20px; padding-left: 20px; }
+  .focusRow { grid-template-columns: 32px minmax(0, 1fr) 16px; gap: 10px; }
+  .focusIcon { width: 30px; height: 30px; }
+  .actions { gap: 8px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .focusIcon { transition: background 180ms, color 180ms, border-color 180ms; }
+  .focusRow:hover .focusIcon { color: #4d7c0f; background: #f7fee7; border-color: #d9e8c5; }
+}

@@ -1,354 +1,141 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import {
-  Code2, Database, Server, Brain, Palette,
-  Wrench, Layers, ChevronRight, Zap
-} from "lucide-react";
+import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { ArrowDownRight, ArrowUpRight, Orbit, RotateCw } from "lucide-react";
+import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
+import { SKILLS } from "@/data/skills";
+import { SKILL_ICONS } from "./SkillIcons";
+import styles from "./CombinedSkills.module.css";
 
-// ─── Icon URLs ─────────────────────────────────────────────────────────────────
-
-const ICON: Record<string, string> = {
-  "React":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  "TypeScript":     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-  "JavaScript":     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  "Tailwind CSS":   "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-  "HTML5":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-  "CSS3":           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-  "Sass":           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
-  "Bootstrap":      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
-  "Next.js":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-  "Node.js":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-  "Python":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-  "Flask":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
-  "FastAPI":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
-  "PostgreSQL":     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-  "MySQL":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  "SQLite":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg",
-  "Redis":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
-  "MongoDB":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-  "Prisma":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
-  "Git":            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  "GitHub":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-  "Docker":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-  "Linux":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-  "VS Code":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
-  "Postman":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
-  "npm":            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
-  "Yarn":           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/yarn/yarn-original.svg",
-  "NumPy":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
-  "Pandas":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
-  "Matplotlib":     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg",
-  "Keras":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/keras/keras-original.svg",
-  "TensorFlow":     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg",
-  "PyTorch":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
-  "OpenCV":         "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
-  "Figma":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
-  "Canva":          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg",
-  "Transformers":   "https://huggingface.co/front/assets/huggingface_logo-noborder.svg",
-  "RAG":            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg",
-  "Vector DB":      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
-  "Computer Vision":"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
-  "n8n":            "/n8n.png",
-  "Neon DB":        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-};
-
-// ─── Categories ────────────────────────────────────────────────────────────────
-
-const CATEGORIES = [
-  {
-    id: "frontend",
-    label: "Frontend",
-    icon: Code2,
-    accent: { text: "text-sky-400",    border: "border-sky-500/25",    bg: "bg-sky-500/8"    },
-    skills: ["React","Next.js","TypeScript","JavaScript","Tailwind CSS","HTML5","CSS3","Sass","Bootstrap"],
-  },
-  {
-    id: "backend",
-    label: "Backend",
-    icon: Server,
-    accent: { text: "text-violet-400", border: "border-violet-500/25", bg: "bg-violet-500/8" },
-    skills: ["Node.js","Python","Flask","FastAPI"],
-  },
-  {
-    id: "database",
-    label: "Database",
-    icon: Database,
-    accent: { text: "text-emerald-400",border: "border-emerald-500/25",bg: "bg-emerald-500/8"},
-    skills: ["PostgreSQL","MySQL","SQLite","Redis","MongoDB","Prisma","Neon DB","Vector DB"],
-  },
-  {
-    id: "devops",
-    label: "DevOps",
-    icon: Wrench,
-    accent: { text: "text-orange-400", border: "border-orange-500/25", bg: "bg-orange-500/8" },
-    skills: ["Git","GitHub","Docker","Linux","n8n"],
-  },
-  {
-    id: "ai",
-    label: "AI / ML",
-    icon: Brain,
-    accent: { text: "text-purple-400", border: "border-purple-500/25", bg: "bg-purple-500/8" },
-    skills: ["PyTorch","TensorFlow","Keras","NumPy","Pandas","Matplotlib","OpenCV","Transformers","RAG","Computer Vision"],
-  },
-  {
-    id: "design",
-    label: "Design",
-    icon: Palette,
-    accent: { text: "text-pink-400",   border: "border-pink-500/25",   bg: "bg-pink-500/8"   },
-    skills: ["Figma","Canva"],
-  },
-  {
-    id: "tools",
-    label: "Tools",
-    icon: Layers,
-    accent: { text: "text-amber-400",  border: "border-amber-500/25",  bg: "bg-amber-500/8"  },
-    skills: ["VS Code","Postman","npm","Yarn"],
-  },
+const RINGS = [
+  { count: 10, radius: 17, duration: 28, direction: "normal" },
+  { count: 16, radius: 29.5, duration: 37, direction: "reverse" },
+  { count: 22, radius: 42, duration: 46, direction: "normal" },
 ];
+type Skill = (typeof SKILLS)[number];
+type Pin = { x: number; y: number };
 
-const ALL_SKILLS = CATEGORIES.flatMap(c =>
-  c.skills.map(s => ({ name: s, catId: c.id, accent: c.accent }))
-);
-
-// ─── Spinning neon border keyframes (injected once) ───────────────────────────
-
-const NEON_STYLES = `
-@property --neon-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes neon-spin {
-  to { --neon-angle: 360deg; }
-}
-.neon-card {
-  position: relative;
-  isolation: isolate;
-}
-.neon-card::before {
-  content: '';
-  position: absolute;
-  inset: -1.5px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--neon-angle),
-    #a3e635, #34d399, #38bdf8, #818cf8,
-    #e879f9, #fb923c, #facc15, #a3e635
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-  animation: neon-spin 2.5s linear infinite paused;
-}
-.neon-card:hover::before,
-.neon-card.neon-active::before {
-  opacity: 1;
-  animation-play-state: running;
-}
-.neon-card::after {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  background: #09090b;
-  z-index: -1;
-}
-`;
-
-// ─── Skill Card ───────────────────────────────────────────────────────────────
-
-function SkillCard({ name, accent }: { name: string; accent: { text: string; border: string; bg: string } }) {
-  const [err, setErr] = useState(false);
-  const src = ICON[name];
-
-  return (
-    <div className="neon-card rounded-2xl">
-      <div className={`group relative ${accent.bg} rounded-2xl p-3 sm:p-4 flex flex-col items-center gap-2.5 cursor-default transition-all duration-200 hover:-translate-y-0.5`}>
-        {/* Icon */}
-        <div className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-          {src && !err ? (
-            <img
-              src={src}
-              alt={name}
-              className="w-full h-full object-contain"
-              onError={() => setErr(true)}
-            />
-          ) : (
-            <div className={`w-8 h-8 rounded-lg ${accent.bg} border ${accent.border} flex items-center justify-center`}>
-              <span className={`font-black text-sm ${accent.text}`}>{name[0]}</span>
-            </div>
-          )}
-        </div>
-        {/* Label */}
-        <span className="font-mono text-xs text-zinc-500 group-hover:text-zinc-200 transition-colors text-center leading-tight">
-          {name}
-        </span>
-      </div>
-    </div>
-  );
+function orbitStyle(index: number): CSSProperties {
+  let slot = index;
+  let ringIndex = 0;
+  while (ringIndex < RINGS.length - 1 && slot >= RINGS[ringIndex].count) {
+    slot -= RINGS[ringIndex].count;
+    ringIndex++;
+  }
+  const ring = RINGS[ringIndex];
+  const phase = slot / ring.count * 100 + ringIndex * 2.1;
+  const angle = phase / 100 * Math.PI * 2;
+  return {
+    "--x": `${(50 + Math.cos(angle) * ring.radius).toFixed(4)}%`,
+    "--y": `${(50 + Math.sin(angle) * ring.radius).toFixed(4)}%`,
+    "--radius": `${ring.radius}%`, "--phase": `${phase}%`,
+    "--duration": `${ring.duration}s`, "--direction": ring.direction,
+  } as CSSProperties;
 }
 
-// ─── Main Component ───────────────────────────────────────────────────────────
+function positionTooltip(button: HTMLButtonElement) {
+  const universe = button.closest<HTMLElement>("[data-universe]");
+  const tooltip = button.querySelector<HTMLElement>("[role='tooltip']");
+  if (!universe || !tooltip) return;
+  const bounds = universe.getBoundingClientRect();
+  const rect = button.getBoundingClientRect();
+  const tip = tooltip.getBoundingClientRect();
+  const centeredLeft = rect.left + rect.width / 2 - tip.width / 2;
+  const shift = Math.max(bounds.left + 8 - centeredLeft, Math.min(0, bounds.right - 8 - centeredLeft - tip.width));
+  tooltip.style.setProperty("--tooltip-shift", `${shift}px`);
+  button.dataset.tooltipSide = rect.bottom + tip.height + 12 > bounds.bottom ? "above" : "below";
+}
 
 export default function Skills() {
-  const [activeCat, setActiveCat] = useState<string | null>(null);
-  const [ready,     setReady]     = useState(false);
+  const [swirl, setSwirl] = useState(0);
+  const [inspecting, setInspecting] = useState(false);
+  const universe = useRef<HTMLDivElement>(null);
+  const pins = useRef(new Map<Skill, Pin>());
+  const drag = useRef<{ skill: Skill; node: HTMLElement; button: HTMLButtonElement; pointer: number; startX: number; startY: number; offsetX: number; offsetY: number; moved: boolean } | null>(null);
+  const ignoreClick = useRef(false);
+  const inView = useInView(universe, { amount: 0.15 });
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => { setReady(true); }, []);
+  function restorePin(node: HTMLElement | null, skill: Skill) {
+    const pin = pins.current.get(skill);
+    if (!node || !pin) return;
+    node.dataset.pinned = "true";
+    node.style.left = `${pin.x}%`;
+    node.style.top = `${pin.y}%`;
+  }
 
-  const currentCat = CATEGORIES.find(c => c.id === activeCat);
-  const displayed  = activeCat
-    ? CATEGORIES.find(c => c.id === activeCat)!.skills.map(s => ({
-        name: s, catId: activeCat,
-        accent: CATEGORIES.find(c => c.id === activeCat)!.accent
-      }))
-    : ALL_SKILLS;
+  function startDrag(event: ReactPointerEvent<HTMLButtonElement>, skill: Skill) {
+    if (event.button !== 0 || !universe.current || drag.current) return;
+    const node = event.currentTarget.closest<HTMLElement>("[data-skill-node]");
+    if (!node) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    drag.current = { skill, node, button: event.currentTarget, pointer: event.pointerId, startX: event.clientX, startY: event.clientY, offsetX: rect.left + rect.width / 2 - event.clientX, offsetY: rect.top + rect.height / 2 - event.clientY, moved: false };
+    node.dataset.dragging = "true";
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setInspecting(true);
+  }
 
-  const totalSkills = ALL_SKILLS.length;
+  function moveDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const current = drag.current;
+    const stage = universe.current;
+    if (!current || !stage || current.pointer !== event.pointerId) return;
+    if (!current.moved && Math.hypot(event.clientX - current.startX, event.clientY - current.startY) < 4) return;
+    current.moved = true;
+    const bounds = stage.getBoundingClientRect();
+    const margin = Math.max(25, current.button.offsetWidth / 2) + 7;
+    const x = Math.max(margin, Math.min(bounds.width - margin, event.clientX + current.offsetX - bounds.left));
+    const y = Math.max(margin, Math.min(bounds.height - margin, event.clientY + current.offsetY - bounds.top));
+    const pin = { x: x / bounds.width * 100, y: y / bounds.height * 100 };
+    pins.current.set(current.skill, pin);
+    restorePin(current.node, current.skill);
+    positionTooltip(current.button);
+  }
+
+  function finishDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const current = drag.current;
+    if (!current || current.pointer !== event.pointerId) return;
+    ignoreClick.current = event.type === "pointerup" && current.moved;
+    delete current.node.dataset.dragging;
+    drag.current = null;
+    if (current.button.hasPointerCapture(event.pointerId)) current.button.releasePointerCapture(event.pointerId);
+    setInspecting(false);
+  }
 
   return (
-    <section id="skills" className="bg-black text-white">
+    <section id="skills" aria-labelledby="skills-heading" className={`${portfolioBody.className} ${styles.section}`}>
+      <div className={styles.container}>
+        <div className={styles.sectionLabel}><span aria-hidden="true">04 /</span> Skills & toolkit <ArrowDownRight size={16} aria-hidden="true" /></div>
+        <header className={styles.header}>
+          <h2 id="skills-heading" className={`${portfolioDisplay.className} ${styles.heading}`}>A universe<br /><span>of skills.</span></h2>
+          <div className={styles.intro}><p>One connected toolkit, always growing.</p><span>{SKILLS.length} technologies & tools</span></div>
+        </header>
 
-      {/* Inject neon keyframes once */}
-      <style dangerouslySetInnerHTML={{ __html: NEON_STYLES }} />
-
-      <div className={`max-w-screen-xl mx-auto px-6 md:px-14 py-12 space-y-5 transition-all duration-700 ${ready ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-
-        {/* ══ HEADER ══ */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-900">
-          <div>
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-8 bg-lime-400" />
-              <span className="font-mono text-xs text-zinc-600 tracking-widest uppercase">03 — Skills</span>
-            </div>
-            <h2 className="font-black tracking-tighter leading-none text-white text-5xl sm:text-6xl xl:text-7xl">
-              Tech &
-            </h2>
-            <h2 className="font-black tracking-tighter leading-none text-lime-400 text-5xl sm:text-6xl xl:text-7xl">
-              Toolbox.
-            </h2>
-          </div>
-
-          {/* Stats */}
-          <div className="flex gap-3 shrink-0 flex-wrap">
-            {[
-              { v: String(totalSkills) + "+", l: "Skills"      },
-              { v: String(CATEGORIES.length),  l: "Categories" },
-              { v: "3+",                        l: "Years"      },
-              { v: "Expert",                    l: "Level"      },
-            ].map(({ v, l }) => (
-              <div key={l} className="bg-zinc-950 border border-zinc-800 rounded-2xl px-5 py-4 text-center min-w-[80px]">
-                <p className="font-black text-white text-xl leading-none">{v}</p>
-                <p className="font-mono text-xs text-zinc-600 mt-1">{l}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ══ CATEGORY TABS + GRID BENTO ══ */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-
-          {/* Left — category selector */}
-          <div className="lg:col-span-1 bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden">
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-zinc-900">
-              <div className="h-px w-4 bg-lime-400" />
-              <span className="font-mono text-xs text-zinc-600 uppercase tracking-widest">Filter</span>
-            </div>
-
-            <div className="p-3 flex flex-col gap-1.5">
-              {/* All button */}
-              <button
-                onClick={() => setActiveCat(null)}
-                className={`group flex items-center gap-3 w-full px-4 py-3 rounded-xl text-left transition-all duration-200 border ${
-                  activeCat === null
-                    ? "bg-lime-400/10 border-lime-500/25 text-lime-400"
-                    : "border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-200 hover:border-zinc-800"
-                }`}>
-                <Layers size={13} className={activeCat === null ? "text-lime-400" : "text-zinc-700 group-hover:text-zinc-500"} />
-                <span className="font-mono text-xs font-bold">All Skills</span>
-                <span className="ml-auto font-mono text-xs text-zinc-700">{totalSkills}</span>
-              </button>
-
-              {CATEGORIES.map(cat => {
-                const isActive = activeCat === cat.id;
-                const Ic = cat.icon;
+        <div className={styles.workspace}>
+          <div ref={universe} className={styles.universe} data-universe="" data-in-view={inView} data-shape="orbit" data-paused={!!reduceMotion || inspecting} onPointerDown={event => { if (!(event.target as Element).closest("button")) event.currentTarget.querySelector<HTMLButtonElement>("button:focus")?.blur(); }}>
+            <div className={styles.stars} aria-hidden="true">{Array.from({ length: 38 }, (_, index) => <span key={index} style={{ left: `${(index * 43 + 17) % 97}%`, top: `${(index * 29 + 11) % 93}%`, "--star-delay": `${-index * 1.7}s`, "--star-duration": `${16 + index % 5 * 3}s` } as CSSProperties} />)}</div>
+            <span className={styles.meteorField} aria-hidden="true">{Array.from({ length: 4 }, (_, index) => <span key={index} />)}</span>
+            <ul key={swirl} className={`${styles.orbitalField} ${swirl > 0 ? styles.vortex : ""}`} aria-label="All skills and technologies">
+              {SKILLS.map((skill, index) => {
+                const Icon = SKILL_ICONS[skill];
+                // Skill names are unique in this section. Data-derived IDs also
+                // stay identical across server renders and client hydration.
+                const tooltipId = `skills-universe-${skill.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                 return (
-                  <button key={cat.id}
-                    onClick={() => setActiveCat(isActive ? null : cat.id)}
-                    className={`group flex items-center gap-3 w-full px-4 py-3 rounded-xl text-left transition-all duration-200 border ${
-                      isActive
-                        ? `${cat.accent.bg} ${cat.accent.border} ${cat.accent.text}`
-                        : "border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-200 hover:border-zinc-800"
-                    }`}>
-                    <Ic size={13} className={isActive ? cat.accent.text : "text-zinc-700 group-hover:text-zinc-500"} />
-                    <span className="font-mono text-xs font-bold">{cat.label}</span>
-                    <span className="ml-auto font-mono text-xs text-zinc-700">{cat.skills.length}</span>
-                    <ChevronRight size={10} className={`transition-transform duration-200 ${isActive ? "rotate-90" : ""} ${isActive ? cat.accent.text : "text-zinc-800"}`} />
-                  </button>
+                  <li key={skill} ref={node => restorePin(node, skill)} data-skill-node="" className={styles.orbitNode} style={orbitStyle(index)}>
+                    <button type="button" className={styles.floatingSkill} aria-label={skill} aria-describedby={tooltipId} aria-roledescription="draggable skill" onPointerDown={event => startDrag(event, skill)} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag} onPointerEnter={event => { positionTooltip(event.currentTarget); if (event.pointerType === "mouse") setInspecting(true); }} onPointerLeave={event => { if (!drag.current && !event.currentTarget.matches(":focus")) setInspecting(false); }} onFocus={event => { positionTooltip(event.currentTarget); setInspecting(true); }} onBlur={event => { if (!drag.current && !event.currentTarget.matches(":hover")) setInspecting(false); }} onClick={event => { if (ignoreClick.current) { ignoreClick.current = false; event.preventDefault(); return; } event.currentTarget.focus(); }}>
+                      <Icon size={25} aria-hidden="true" /><span id={tooltipId} role="tooltip" className={styles.skillName}>{skill}</span>
+                    </button>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
+            {<button type="button" className={styles.core} disabled={!!reduceMotion} onClick={() => setSwirl(value => value + 1)} aria-label="Swirl all skills"><Orbit size={29} aria-hidden="true" /><span className={portfolioDisplay.className}>Skills<br />universe</span><small><RotateCw size={10} aria-hidden="true" />Click to swirl</small></button>}
 
-            {/* Category description */}
-            {currentCat && (
-              <div className={`mx-3 mb-3 p-3 rounded-xl ${currentCat.accent.bg} border ${currentCat.accent.border}`}>
-                <p className={`font-mono text-xs ${currentCat.accent.text}`}>
-                  {currentCat.skills.length} skills in {currentCat.label}
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Right — skill cards grid */}
-          <div className="lg:col-span-3 bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-3">
-                <div className="h-px w-4 bg-lime-400" />
-                <span className="font-mono text-xs text-zinc-600 uppercase tracking-widest">
-                  {activeCat ? currentCat?.label : "All Technologies"}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Zap size={11} className="text-zinc-700" />
-                <span className="font-mono text-xs text-zinc-700">Hover for neon</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-3">
-              {displayed.map(({ name, accent }) => (
-                <SkillCard key={name} name={name} accent={accent} />
-              ))}
-            </div>
           </div>
         </div>
-
-        {/* ══ CATEGORY OVERVIEW STRIP ══ */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          {CATEGORIES.map(cat => {
-            const Ic = cat.icon;
-            return (
-              <button key={cat.id}
-                onClick={() => setActiveCat(activeCat === cat.id ? null : cat.id)}
-                className={`group flex flex-col items-center gap-2 bg-zinc-950 border rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 ${
-                  activeCat === cat.id
-                    ? `${cat.accent.bg} ${cat.accent.border}`
-                    : "border-zinc-800 hover:border-zinc-700"
-                }`}>
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
-                  activeCat === cat.id ? `${cat.accent.bg} border ${cat.accent.border}` : "bg-zinc-900 border border-zinc-800 group-hover:border-zinc-700"
-                }`}>
-                  <Ic size={15} className={activeCat === cat.id ? cat.accent.text : "text-zinc-600 group-hover:text-zinc-300"} />
-                </div>
-                <p className={`font-mono text-xs font-bold transition-colors ${
-                  activeCat === cat.id ? cat.accent.text : "text-zinc-600 group-hover:text-zinc-300"
-                }`}>{cat.label}</p>
-                <p className="font-mono text-xs text-zinc-700">{cat.skills.length}</p>
-              </button>
-            );
-          })}
-        </div>
-
+        <div className={styles.panelFooter}><span>ML / Deep Learning · Full-stack · Creative tools</span><a href="#projects">See them in practice<ArrowUpRight size={14} aria-hidden="true" /></a></div>
+        <div className={styles.note}><span aria-hidden="true" /><p>Chosen for the problem. Developed through practice.</p><a href="#experience">Explore my experience<ArrowDownRight size={14} aria-hidden="true" /></a></div>
       </div>
     </section>
   );

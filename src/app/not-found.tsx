@@ -100,7 +100,7 @@ export default function NotFound() {
   ];
   
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col items-center justify-center px-4 relative overflow-hidden">
       {/* Background elements */}
       <Particles />
       
@@ -116,28 +116,28 @@ export default function NotFound() {
         <div className="space-y-2">
           <GlitchText 
             text="404" 
-            className="font-black text-[120px] md:text-[180px] leading-none tracking-tighter text-zinc-800"
+            className="font-black text-[120px] md:text-[180px] leading-none tracking-tighter text-slate-500"
           />
-          <div className="text-2xl md:text-3xl font-bold text-zinc-600">
+          <div className="text-2xl md:text-3xl font-bold text-slate-600">
             Page Not Found
           </div>
         </div>
         
         {/* Terminal-style message */}
-        <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 backdrop-blur-sm">
+        <div className="bg-slate-100/80 border border-slate-200 rounded-2xl p-6 backdrop-blur-sm">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-3 h-3 rounded-full bg-red-500/60" />
             <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
             <div className="w-3 h-3 rounded-full bg-green-500/60" />
-            <span className="ml-2 font-mono text-xs text-zinc-600">terminal</span>
+            <span className="ml-2 font-mono text-xs text-slate-600">terminal</span>
           </div>
           
           <div className="font-mono text-sm text-left space-y-2">
             <div className="flex items-center gap-2">
-              <span className="text-lime-400">$</span>
-              <span className="text-zinc-300">find /portfolio -name "page"</span>
+              <span className="text-lime-700">$</span>
+              <span className="text-slate-700">find /portfolio -name "page"</span>
             </div>
-            <div className="text-zinc-600 pl-4">
+            <div className="text-slate-600 pl-4">
               {isTyping && (
                 <span>
                   find: /portfolio: No such file or directory
@@ -146,8 +146,8 @@ export default function NotFound() {
               )}
             </div>
             <div className="flex items-center gap-2 mt-3">
-              <span className="text-lime-400">$</span>
-              <span className="text-zinc-300">echo "The page you're looking for has vanished into the digital void..."</span>
+              <span className="text-lime-700">$</span>
+              <span className="text-slate-700">echo "The page you're looking for has vanished into the digital void..."</span>
             </div>
           </div>
         </div>
@@ -155,13 +155,13 @@ export default function NotFound() {
         {/* Search bar */}
         <form onSubmit={handleSearch} className="relative max-w-md mx-auto">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 w-5 h-5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search for something..."
-              className="w-full bg-zinc-900/80 border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-lime-500/50 focus:bg-zinc-900 transition-all duration-200 backdrop-blur-sm"
+              className="w-full bg-slate-100/80 border border-slate-200 rounded-xl pl-12 pr-4 py-3 text-slate-900 placeholder-slate-300 focus:outline-none focus:border-lime-500/50 focus:bg-slate-100 transition-all duration-200 backdrop-blur-sm"
             />
             <button
               type="submit"
@@ -174,7 +174,7 @@ export default function NotFound() {
         
         {/* Quick actions */}
         <div className="space-y-6">
-          <div className="flex items-center justify-center gap-2 text-zinc-600">
+          <div className="flex items-center justify-center gap-2 text-slate-600">
             <Sparkles className="w-4 h-4" />
             <span className="text-sm">Try one of these instead:</span>
             <Sparkles className="w-4 h-4" />
@@ -187,10 +187,10 @@ export default function NotFound() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group flex flex-col items-center gap-2 p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-200 hover:-translate-y-1"
+                  className="group flex flex-col items-center gap-2 p-4 bg-slate-100/60 border border-slate-200 rounded-xl hover:bg-slate-200 hover:border-slate-300 transition-all duration-200 hover:-translate-y-1"
                 >
-                  <Icon className="w-5 h-5 text-zinc-400 group-hover:text-lime-400 transition-colors" />
-                  <span className="text-xs text-zinc-600 group-hover:text-zinc-300 transition-colors">
+                  <Icon className="w-5 h-5 text-slate-700 group-hover:text-lime-700 transition-colors" />
+                  <span className="text-xs text-slate-600 group-hover:text-slate-700 transition-colors">
                     {link.label}
                   </span>
                 </Link>
@@ -203,10 +203,10 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 px-6 py-3 bg-zinc-900/80 border border-zinc-800 rounded-xl hover:bg-zinc-800 hover:border-zinc-700 transition-all duration-200 group"
+            className="flex items-center gap-2 px-6 py-3 bg-slate-100/80 border border-slate-200 rounded-xl hover:bg-slate-200 hover:border-slate-300 transition-all duration-200 group"
           >
-            <ArrowLeft className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
-            <span className="text-zinc-300 group-hover:text-white">Go Back</span>
+            <ArrowLeft className="w-4 h-4 text-slate-700 group-hover:text-slate-900 transition-colors" />
+            <span className="text-slate-700 group-hover:text-slate-900">Go Back</span>
           </button>
           
           <Link
@@ -220,7 +220,7 @@ export default function NotFound() {
         </div>
         
         {/* Easter egg message */}
-        <div className="text-center text-zinc-700 text-xs font-mono">
+        <div className="text-center text-slate-500 text-xs font-mono">
           <p>Error Code: 0x404_PAGE_NOT_FOUND</p>
           <p>System Status: Confused but functional</p>
         </div>

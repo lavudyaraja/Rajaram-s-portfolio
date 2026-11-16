@@ -1,0 +1,12 @@
+.page { background: white; color: #18201c; min-height: 100vh; }
+.article { max-width: 800px; margin: auto; padding: 40px 40px 80px; }
+.nav { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #e2e8df; font-size: 12px; }
+.page a { color: #3d5e31; text-decoration: none; }.page a:hover { text-decoration: underline; }.page :is(a,pre):focus-visible { outline: 2px solid #769d49; outline-offset: 5px; }
+.header { padding: 45px 0 30px; }.meta { display: flex; gap: 20px; color: #58724a; font-size: 11px; }.meta > span { color: #7c867f; }
+.header h1 { font-size: clamp(36px,5vw,55px); font-weight: 500; line-height: 1.1; letter-spacing: -.055em; margin: 20px 0; }.header > p { font-size: 17px; color: #69736c; line-height: 1.75; }
+.author { display: flex; flex-wrap: wrap; gap: 15px; font-size: 11px; color: #69736c; margin-top: 24px; }.author > span { color: #929c94; }
+.contents { padding: 22px; background: #f6f8f3; border-radius: 10px; display: flex; flex-direction: column; gap: 12px; }.contents > span,.reference > span,.next > span { font-size: 9px; letter-spacing: .12em; color: #7c867f; }.contents a { font-size: 12px; }
+.body { margin-top: 36px; scroll-margin-top: 30px; }.body h2 { font-size: 28px; font-weight: 500; letter-spacing: -.035em; margin: 0 0 16px; }.body p { font-size: 15px; line-height: 1.95; color: #526157; margin: 0; }
+.body pre { max-width: 100%; overflow-x: auto; background: #f2f5ee; border: 1px solid #dfe7d8; border-radius: 10px; padding: 22px; font-size: 12px; line-height: 1.85; margin-top: 22px; color: #304828; }
+.reference { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; border-top: 1px solid #e2e8df; padding-top: 24px; font-size: 12px; }.next { display: flex; flex-direction: column; gap: 14px; margin-top: 40px; padding: 25px; background: #f6f8f3; border-radius: 10px; }.next a { font-size: 24px; letter-spacing: -.035em; line-height: 1.25; }
+@media(max-width:600px) { .article { padding: 24px 22px 50px; }.header { padding-top: 32px; }.header > p { font-size: 15px; }.body p { font-size: 14px; }.nav { font-size: 10px; } }

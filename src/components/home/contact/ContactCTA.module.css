@@ -1,0 +1,26 @@
+.heading {
+  margin: 20px 0 0;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.06em;
+}
+
+.subheading {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3vw, 37px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -.045em;
+}
+
+.heading > span,
+.subheading > span {
+  color: #64748b;
+}
+
+@media (max-width: 767px) {
+  .heading {
+    font-size: clamp(34px, 7vw, 46px);
+  }
+}

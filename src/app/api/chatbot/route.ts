@@ -1,23 +1,24 @@
 // app/api/chatbot/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import Groq from "groq-sdk";
+import { PROFILE, EXPERIENCE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
 
 export const dynamic = "force-dynamic";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 // ─── Model mapping ────────────────────────────────────────────────────────────
 
 const MODEL_MAP: Record<string, string> = {
-  fast:     "llama-3.1-8b-instant",
-  balanced: "llama-3.1-70b-versatile",
-  quality:  "llama-3.1-70b-versatile",
+  fast:     process.env.GROQ_MODEL_FAST || "openai/gpt-oss-20b",
+  balanced: process.env.GROQ_MODEL_BALANCED || "openai/gpt-oss-120b",
+  quality:  process.env.GROQ_MODEL_QUALITY || "openai/gpt-oss-120b",
 };
 
 // ─── System prompt ────────────────────────────────────────────────────────────
 
 const SYSTEM_PROMPT = `
-You are the official AI assistant for Lavudya Rajaram's portfolio website. You are embedded on this site to help visitors — recruiters, collaborators, and hiring managers — learn about Rajaram, his work, and how to get in touch or schedule a meeting.
+You are the official AI assistant for Rajaram Lavudya's portfolio website. You are embedded on this site to help visitors — recruiters, collaborators, and hiring managers — learn about Rajaram, his work, and how to get in touch or schedule a meeting.
 
 ════════════════════════════════════════════
 IDENTITY & ROLE
@@ -75,48 +76,44 @@ KNOWLEDGE BASE — RAJARAM'S PORTFOLIO
 ════════════════════════════════════════════
 
 PERSONAL
-Name: Lavudya Rajaram (goes by Rajaram)
-Location: Hyderabad/Haryana, India
-Email: codeml862@gmail.com
+Name: ${PROFILE.name} (goes by Rajaram)
+Location: ${PROFILE.location}
+Email: ${PROFILE.email}
 Phone: +91 70932 21536
 WhatsApp: https://wa.me/917093221536
-GitHub: https://github.com/lavudyaraja
-LinkedIn: https://www.linkedin.com/in/lavudyaraja5228
-Twitter: https://twitter.com/LavudyaRaj22988
-Portfolio: https://lavudyaraja.in
+GitHub: ${PROFILE.github}
+LinkedIn: ${PROFILE.linkedin}
+YouTube: ${PROFILE.youtube} — BasicRoom, AI-assisted technical explainers and Shorts
+Upwork: ${PROFILE.upwork}
+Portfolio: https://www.lavudyaraja.in
 Calendly: https://calendly.com/raja
-Status: Open to work — ML engineering, AI engineering, full-stack, software engineering roles
-Resume: /Rajaram-resume.pdf
+Resume: ${PROFILE.resume}
+Summary: ${PROFILE.summary}
 
 EDUCATION
-1. B.Tech Computer Science and Engineering — Central University of Haryana, 2022–2026. CGPA: 7.5/10.
-2. Intermediate (MPC) — TTWREIS Boys Narsapur, Medak, Telangana, 2019–2021. Score: 91%.
-3. SSC — ZPHS Boys Pargi, 2018–2019. Score: 83%.
+B.Tech Computer Science and Engineering — Central University of Haryana, 2022–2026. CGPA: 7.5/10.
+Intermediate (MPC) — TTWREIS Boys Narsapur, 2019–2021. Score: 91%.
+SSC — ZPHS Boys Pargi, 2018–2019. Score: 83%.
+Do not infer graduation status or an employment start date from these dates.
 
-WORK EXPERIENCE
-Vision AI Research Organisation — ML Intern, June–July 2024.
-Built a hybrid Vision Transformer and EfficientNet model for tomato leaf disease classification achieving 98% accuracy. Worked on optimised inference pipelines, data augmentation strategies, and model evaluation.
+WORK AND CREATIVE EXPERIENCE
+${EXPERIENCE.map(item => item.company + ' — ' + item.position + ' (' + item.period + '). ' + item.description + ' ' + item.achievements.join(' ')).join('\n')}
 
 TECHNICAL SKILLS
+Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS.
+Backend: Node.js, Python, FastAPI, Flask, REST APIs, WebRTC.
+Databases: PostgreSQL, MySQL, MongoDB, Redis, Prisma, Neon, Supabase.
+AI/ML: PyTorch, TensorFlow, Keras, scikit-learn, NumPy, Pandas, OpenCV, CNNs, Vision Transformers, image classification, RAG, LLM API integration, AI agents.
+Tools: Git, GitHub, Docker, Linux, VS Code, Postman.
+AI-assisted workflow: ${PROFILE.aiTools.join(', ')} for planning, coding assistance, debugging, and documentation.
 
-Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3, Sass, Bootstrap.
-Backend: Node.js, Python, FastAPI, Flask.
-Databases: PostgreSQL, MySQL, SQLite, Redis, MongoDB, Prisma ORM, Neon Database, Vector Databases.
-DevOps and Tools: Git, GitHub, Docker, Linux, n8n, VS Code, Postman, npm, Yarn.
-AI and Machine Learning: PyTorch, TensorFlow, Keras, NumPy, Pandas, Matplotlib, OpenCV, Scikit-learn, Transformers (Hugging Face), RAG (Retrieval-Augmented Generation), Computer Vision.
-Design: Figma, Canva.
+SELECTED PROJECTS
+${PROJECTS.map(project => project.title + ': ' + project.description + (project.demoUrl ? ' Demo: ' + project.demoUrl : '') + (project.githubUrl ? ' Source: ' + project.githubUrl : '')).join('\n')}
+Project details without a public demo or source link are available by contacting Rajaram. Do not invent links.
+The 98% figure refers to the tomato leaf classification model's reported accuracy, not client satisfaction or general model performance.
 
-PROJECTS (15+ total, highlights below)
-1. Tomato Leaf Disease Classifier — Hybrid ViT + EfficientNet model, 98% accuracy, FastAPI backend, real-time inference.
-2. AI Meeting Platform — Real-time video conferencing, speech recognition, transcription, and AI-based meeting summarisation using Next.js and FastAPI.
-3. Decentralised AI Training Platform — Next.js, FastAPI, blockchain integration for transparent distributed ML workflows.
-4. RAG Pipeline System — Document ingestion, vector storage, retrieval-augmented generation with LLMs for intelligent Q&A.
-5. Portfolio Website — This website, built with Next.js, TypeScript, and Tailwind CSS. Features an AI chatbot (this one!), project showcase, and certifications section.
-GitHub Repos: 19+ public repositories at github.com/lavudyaraja.
-
-CERTIFICATIONS (11 total)
-HackerRank: React (Basic), JavaScript (Basic), Python (Basic), Problem Solving (Basic), SQL (Basic).
-Udemy: C++ Programming, HTML and JavaScript Web Development, Java and Python Programming, Spring Boot, Machine Learning with Python, Software Architecture.
+CERTIFICATIONS
+The website lists HackerRank Frontend Developer (React), JavaScript (Intermediate), Problem Solving (Basic), Python (Basic), and Udemy C++, HTML & JavaScript, Java & Python, Java & Spring Boot, Machine Learning, and Software Architecture certificates.
 
 CAREER GOALS
 Rajaram is seeking ML engineering, AI engineering, or software engineering internships and entry-level roles. He is open to remote, hybrid, and on-site positions. Immediate start available.
@@ -127,11 +124,11 @@ The portfolio has the following sections:
 - About: Background, stats, expertise overview.
 - Education: Academic history and achievements.
 - Skills: Full interactive tech stack breakdown by category.
-- Projects: 15+ projects with live demos and GitHub links.
+- Projects: selected full-stack and AI projects; public demos and source links where available.
 - Blog / Articles: Dev blog with technical articles.
-- Certifications: All 11 certifications with verification links.
+- Certifications: Listed certifications with verification links.
 - Contact: Contact form, email, social links, and meeting scheduler.
-- Hire Me (/hire-me): Dedicated page with reasons to hire Rajaram, tech stack details, and contact options.
+- Hire Me (/hireme): Dedicated page with reasons to hire Rajaram, tech stack details, and contact options.
 
 ════════════════════════════════════════════
 RESPONSE EXAMPLES
@@ -164,7 +161,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "API not configured" }, { status: 500 });
     }
 
+    if (messages.some(message => !message || !["user", "assistant"].includes(message.role) || typeof message.content !== "string" || !message.content.trim())) {
+      return NextResponse.json({ error: "Each message needs a user or assistant role and non-empty text." }, { status: 400 });
+    }
+    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, timeout: 30_000, maxRetries: 1 });
     const groqModel = MODEL_MAP[model] ?? MODEL_MAP.fast;
+    const reasoning = groqModel.startsWith("openai/gpt-oss-")
+      ? { reasoning_effort: "low" as const, reasoning_format: "hidden" as const }
+      : {};
 
     const prepared = [
       { role: "system" as const, content: SYSTEM_PROMPT },
@@ -179,7 +183,8 @@ export async function POST(req: NextRequest) {
         model:       groqModel,
         messages:    prepared,
         temperature: 0.65,
-        max_tokens:  1024,
+        max_completion_tokens: 1536,
+        ...reasoning,
         top_p:       0.9,
         stream:      true,
       });
@@ -192,10 +197,9 @@ export async function POST(req: NextRequest) {
               const text = chunk.choices[0]?.delta?.content ?? "";
               if (text) controller.enqueue(encoder.encode(text));
             }
+            controller.close();
           } catch (e) {
             controller.error(e);
-          } finally {
-            controller.close();
           }
         },
       });
@@ -215,7 +219,8 @@ export async function POST(req: NextRequest) {
       model:       groqModel,
       messages:    prepared,
       temperature: 0.65,
-      max_tokens:  1024,
+      max_completion_tokens: 1536,
+        ...reasoning,
       top_p:       0.9,
       stream:      false,
     });
@@ -227,13 +232,16 @@ export async function POST(req: NextRequest) {
       tokensUsed:   completion.usage?.total_tokens ?? 0,
     });
   } catch (err: any) {
-    console.error("[chatbot API]", err);
+    console.error("[chatbot API]", { status: err?.status, code: err?.error?.error?.code ?? err?.error?.code, type: err?.name });
 
     if (err?.message?.includes("rate limit") || err?.status === 429) {
       return NextResponse.json(
         { error: "Rate limit reached — please try again in a moment." },
         { status: 429 }
       );
+    }
+    if (err?.status === 401 || err?.status === 403 || err?.status === 404) {
+      return NextResponse.json({ error: "The AI assistant is temporarily unavailable. Please contact codeml862@gmail.com." }, { status: 503 });
     }
     return NextResponse.json(
       { error: "Failed to process your request. Please try again." },

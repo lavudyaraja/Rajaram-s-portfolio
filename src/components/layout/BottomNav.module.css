@@ -1,0 +1,219 @@
+.bar { position: fixed; z-index: 45; bottom: max(18px,env(safe-area-inset-bottom)); left: 50%; display: flex; align-items: center; gap: 4px; width: max-content; max-width: calc(100% - 28px); padding: 8px; border: 1px solid #a5b4fc40; border-radius: 999px; isolation: isolate;
+background:
+  linear-gradient(115deg, #090d20f5, #171331f5 48%, #0a182bf5); backdrop-filter: blur(20px); box-shadow: 0 18px 50px -15px #070b2666, 0 0 28px -12px #8b5cf670, inset 0 1px 0 #e0e7ff18; transform: translate(-50%,0); transition: transform .35s cubic-bezier(.22,1,.36,1),opacity .25s; }
+.bar[data-visible="false"] { transform: translate(-50%,calc(100% + 45px)); opacity: 0; pointer-events: none; }.bar:focus-within { transform: translate(-50%,0); opacity: 1; pointer-events: auto; }
+.item { position: relative; isolation: isolate; display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #b8c1da; background: transparent; text-decoration: none; cursor: pointer; transition: color .2s,background .2s,box-shadow .25s; -webkit-tap-highlight-color: transparent; }
+.icon { display: grid; place-items: center; }.icon svg { transition: transform .3s cubic-bezier(.2,.8,.2,1); }.item[aria-current="location"] { color: #ede9fe; }.indicator { position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: linear-gradient(145deg, #a78bfa40, #38bdf81c); box-shadow: inset 0 0 0 1px #c4b5fd55, 0 0 18px -6px #8b5cf680; }.item.hire {
+  margin-left: 6px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  color: #e2fcff;
+  background: linear-gradient(145deg, #173b54, #17213e 70%) padding-box,
+              conic-gradient(from 35deg, #b5f3ff, #548dd5, #6550ac, #64d5e7, #b5f3ff) border-box;
+  box-shadow: inset 0 1px 0 #ffffff20, 0 0 16px -5px #67e8f960;
+}
+.hire .icon { position: relative; z-index: 1; filter: drop-shadow(0 0 5px #67e8f970); }
+.hire::before {
+  content: "";
+  position: absolute;
+  inset: 7px 3px;
+  border: 1px solid #8bd9f138;
+  border-radius: 50%;
+  transform: rotate(-38deg);
+  pointer-events: none;
+}
+.hire::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #e0fbff;
+  box-shadow: 0 0 6px #67e8f9b0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}.item:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }.more { display: none; }
+.menu {
+  width: min(92vw, 420px);
+  max-height: min(80dvh, 620px);
+  overflow: auto;
+  inset: auto 0 max(90px, calc(76px + env(safe-area-inset-bottom)));
+  margin: 0 auto;
+  padding: 24px 20px 20px;
+  border: 1px solid #a5b4fc40;
+  border-radius: 28px;
+  isolation: isolate;
+  color: #e2e8f0;
+  background: radial-gradient(ellipse at 12% 20%, #7c3aed33, transparent 65%), radial-gradient(ellipse at 95% 90%, #0ea5e92b, transparent 65%), linear-gradient(120deg, #090d20, #171331 48%, #0a182b);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 24px 80px #070b2670, inset 0 1px 0 #ffffff15;
+}
+.menu::backdrop { background: #111a214a; backdrop-filter: blur(8px); }
+.menu header { display: flex; align-items: flex-start; justify-content: flex-end; gap: 16px; padding: 0 4px; margin-bottom: 8px; }
+.menu header span { font-size: 8px; letter-spacing: .14em; color: #87917f; }
+.menu h2 { font-size: 25px; font-weight: 500; letter-spacing: -.04em; margin: 8px 0 0; }
+.menu header button { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border: 1px solid #a5b4fc30; border-radius: 50%; color: #c5d1ed; background: #ffffff0a; cursor: pointer; }
+.menuGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+.menuGrid a {
+  --app-color: #a5b4fc;
+  --app-bg: #293357;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  min-width: 0;
+  min-height: 86px;
+  padding: 6px 2px;
+  border-radius: 15px;
+  color: #c5cfe4;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.menuGrid a:nth-child(3n + 2) { --app-color: #d8b4fe; --app-bg: #392650; }
+.menuGrid a:nth-child(3n) { --app-color: #fcd7a1; --app-bg: #423347; }
+.menuGrid a:nth-child(4n) { --app-color: #8be5ef; --app-bg: #153d4b; }
+.menuGrid a:last-child { --app-color: #a5f3fc; --app-bg: #194457; }
+.appIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border: 1px solid #c4b5fd30;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff12, transparent), var(--app-bg);
+  color: var(--app-color);
+  box-shadow: 0 5px 14px -7px #02061780, inset 0 1px 0 #ffffff15;
+}
+.appLabel { max-width: 100%; font-size: 10px; font-weight: 500; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+.menuGrid a[aria-current="location"] .appIcon { outline: 2px solid var(--app-color); outline-offset: 3px; }
+.menuGrid a[aria-current="location"] .appIcon::after { content: ""; position: absolute; top: -4px; right: -4px; width: 8px; height: 8px; border: 2px solid #11172c; border-radius: 50%; background: var(--app-color); }
+.menuGrid a[aria-current="location"] .appLabel { color: #f8fafc; }
+.menuGrid a:active .appIcon { background: var(--app-bg); box-shadow: inset 0 2px 5px #263b2515; }
+.menu :is(a,button):focus-visible { outline: 2px solid #65a30d; outline-offset: 2px; }
+@media(max-width:360px) { .menu { padding: 20px 14px 16px; }.menuGrid { gap: 10px 4px; }.appIcon { width: 44px; height: 44px; border-radius: 14px; }.appLabel { font-size: 9px; } }
+@media(max-width:767px) { .bar { bottom: max(10px,env(safe-area-inset-bottom)); padding: 7px; gap: 3px; }.secondary { display: none; }.item { flex-basis: 42px; width: 42px; height: 44px; }.item.hire { margin-left: 2px; order: 3; }.more { display: grid; order: 2; } }
+/* Keep tap feedback independent from the ambient background animation. */
+@media(prefers-reduced-motion:no-preference) {
+  .menu[open] { animation: menuEnter .3s cubic-bezier(.22,1,.36,1); }
+  .menu[open]::backdrop { animation: backdropEnter .25s ease-out; }
+}
+@keyframes backdropEnter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menuEnter { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media(prefers-reduced-motion:reduce) {
+  .bar,.item,.icon svg { transition: none; }
+}
+
+/* Keep the nebula contained and keyboard focus rings unclipped. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 28% 80%, #7c3aed38, transparent 52%),
+              radial-gradient(ellipse at 76% 15%, #0ea5e930, transparent 48%);
+  opacity: .7;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .bar::before { animation: nebulaBreathe 7s ease-in-out infinite alternate; }
+  .bar[data-visible="false"]::before { animation-play-state: paused; }
+}
+@keyframes nebulaBreathe {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+/* Repeating star fields drift at different speeds for a quiet sense of depth. */
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 24px 12px, #ffffff 0 1px, #c4b5fd55 1.5px, transparent 3px),
+    radial-gradient(circle at 85px 43px, #c7d2f8e0 0 .85px, transparent 2px),
+    radial-gradient(circle at 57px 29px, #a5f3fc 0 1.1px, #38bdf840 2px, transparent 3.5px),
+    radial-gradient(circle at 138px 51px, #ffffffd0 0 .8px, transparent 1.8px);
+  background-size: 160px 60px, 240px 60px, 200px 60px, 280px 60px;
+  background-repeat: repeat;
+  opacity: .8;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .bar::after {
+    animation: starDrift 18s linear infinite, starTwinkle 5s ease-in-out infinite alternate;
+  }
+  .bar[data-visible="false"]::after { animation-play-state: paused; }
+}
+@keyframes starDrift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 160px 0, 240px 0, -200px 0, -280px 0; }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: .82; }
+  45% { opacity: 1; }
+  75% { opacity: .9; }
+}
+
+/* Clip only the meteor trails, leaving navigation focus rings visible. */
+.meteorField {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.meteorField::before,
+.meteorField::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  top: 8px;
+  width: 100px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #a5b4fc80 35%, #67e8f9 78%, #fff 97%);
+  filter: drop-shadow(0 0 4px #67e8f9) drop-shadow(0 0 8px #38bdf899);
+  transform: rotate(8deg);
+  opacity: 0;
+}
+.meteorField::after {
+  width: 78px;
+  background: linear-gradient(90deg, transparent, #c4b5fd80 55%, #ede9fe 90%, #fff);
+  filter: drop-shadow(0 0 4px #c4b5fd) drop-shadow(0 0 8px #a78bfa99);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .meteorField::before { animation: shootingStar 12s linear 2s infinite; }
+  .meteorField::after { animation: shootingStar 17s linear 7s infinite; }
+  .bar[data-visible="false"] .meteorField::before,
+  .bar[data-visible="false"] .meteorField::after { animation-play-state: paused; }
+}
+@keyframes shootingStar {
+  0% { left: -25%; top: 8px; opacity: 0; }
+  1.5% { opacity: .95; }
+  8% { opacity: .85; }
+  11% { left: 115%; top: 45px; opacity: 0; }
+  100% { left: 115%; top: 45px; opacity: 0; }
+}
+
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 24px 15px, #ffffffc0 0 .8px, transparent 2px), radial-gradient(circle at 83px 66px, #a5f3fcc0 0 .9px, transparent 2px);
+  background-size: 160px 110px, 240px 170px;
+  opacity: .75;
+}
+@media(prefers-reduced-motion:no-preference) { .menu[open]::before { animation: menuStarDrift 28s linear infinite; } }
+@keyframes menuStarDrift { to { background-position: 160px 0, -240px 0; } }

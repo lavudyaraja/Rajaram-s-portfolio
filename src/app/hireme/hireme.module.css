@@ -1,0 +1,53 @@
+.stackCard { min-width: 0; padding: 24px; border: 1px solid #e2e8f0; border-radius: 20px; background: #fff; }
+.stackHeader { display: flex; align-items: center; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid #edf0f5; }
+.stackBadge { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border: 1px solid #dce8d3; border-radius: 13px; background: #f0f6e9; color: #56753f; }
+.stackEyebrow { font-size: 9px; font-weight: 600; letter-spacing: .13em; color: #829078; }
+.stackHeader h2 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.035em; line-height: 1.3; color: #24322a; }
+.stackGroups { display: grid; gap: 22px; padding-top: 22px; }
+.stackGroup { --domain-color: #7853a9; --domain-bg: #f4effb; min-width: 0; }
+.stackGroup[data-domain="1"] { --domain-color: #28799e; --domain-bg: #edf7fc; }
+.stackGroup[data-domain="2"] { --domain-color: #57803c; --domain-bg: #f0f6e9; }
+.stackGroup[data-domain="3"] { --domain-color: #ae7542; --domain-bg: #fcf3e9; }
+.stackGroup h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--domain-color); font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.stackGroup h3 span { margin-left: auto; color: #9aa5b2; font-size: 9px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.stackTools { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
+.stackTools li { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; gap: 5px; min-width: 0; min-height: 0; padding: 6px 4px; border: 1px solid #e9edf2; border-radius: 9px; color: #475569; background: #fafbfc; font-size: 9px; line-height: 1.2; text-align: center; }
+.toolIcon { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; background: var(--domain-bg); color: var(--domain-color); }
+
+/* Stack naturally on mobile; balance both columns together on desktop. */
+.hiringOverview { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; }
+.workPanels { display: grid; align-content: start; gap: 20px; min-width: 0; }
+@media(min-width:640px) {
+  .stackGroups { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px 20px; }
+}
+@media(min-width:1100px) {
+  .hiringOverview { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .stackCard { display: flex; flex-direction: column; }
+  .stackGroups { flex: 1; align-content: space-between; }
+  .stackTools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .workPanels { grid-template-rows: auto 1fr; }
+}
+
+.toolIcon > svg { width: 26px; height: 26px; }
+.stackTools li > span:last-child { max-width: 100%; overflow-wrap: anywhere; }
+
+@media(max-width:767px) {
+  .stackCard { padding: 20px; }
+  .stackGroups { grid-template-columns: minmax(0, 1fr); }
+  .stackTools { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .stackTools li { box-sizing: border-box; width: 100%; aspect-ratio: 1 / 1; padding: 4px 2px; gap: 4px; font-size: 9px; }
+}
+@media(max-width:380px) {
+  .stackCard { padding: 14px; }
+  .stackTools li { gap: 2px; padding: 3px 2px; font-size: 8px; line-height: 1.1; }
+  .toolIcon { width: 28px; height: 28px; border-radius: 8px; }
+  .toolIcon > svg { width: 24px; height: 24px; }
+}
+
+.productContribution { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px; }
+.productContribution > span { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border: 1px solid #e0e9d8; border-radius: 10px; color: #668548; background: #f0f5e9; }
+.productContribution h3 { margin: 0 0 3px; color: #334155; font-size: 12px; font-weight: 600; line-height: 1.4; }
+.productContribution p { margin: 0; color: #64748b; font-size: 11px; line-height: 1.7; }
+.productLink { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; color: #4d7139; font-size: 11px; font-weight: 500; margin-bottom: 20px; text-decoration: none; }
+.productLink:focus-visible { outline: 2px solid #84a65b; outline-offset: 4px; }
+.productIdentity { margin-top: auto; }

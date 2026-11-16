@@ -379,7 +379,7 @@ export async function POST(req: NextRequest) {
         ].filter(Boolean).join("\n"),
       }),
       transporter.sendMail({
-        from:    `"Lavudya Rajaram" <${process.env.EMAIL_USER}>`,
+        from:    `"Rajaram Lavudya" <${process.env.EMAIL_USER}>`,
         to:      booking.email,
         subject: `✅ Meeting Request Received — ${booking.title}`,
         html:    userEmailHtml(booking),

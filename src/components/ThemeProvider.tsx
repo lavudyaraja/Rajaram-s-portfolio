@@ -18,20 +18,11 @@ interface Props {
 }
 
 export const ThemeProvider = ({ children }: Props) => {
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme") as "light" | "dark" | "system" | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const effectiveTheme =
-      storedTheme === "system" || !storedTheme
-        ? prefersDark
-          ? "dark"
-          : "light"
-        : storedTheme;
-
-    setTheme(effectiveTheme);
+    // The portfolio opens in its white theme, regardless of system preference.
+    setTheme("light");
   }, []);
 
   useEffect(() => {

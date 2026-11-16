@@ -42,7 +42,7 @@ const OFF_TOPIC_PATTERNS = [
 // Phrases that are clearly portfolio-relevant (never block these)
 const PORTFOLIO_SAFE_PATTERNS = [
   /\b(project|skill|tech|stack|react|python|machine learning|ml|ai|resume|cv|hire|job|internship)\b/i,
-  /\b(certificate|education|experience|contact|email|github|linkedin|portfolio|website)\b/i,
+  /\b(certificate|education|experience|contact|email|github|linkedin|youtube|upwork|basicroom|katterprint|claude|cursor|chatgpt|portfolio|website)\b/i,
   /\b(schedule|meeting|call|book|calendly|appointment|work together)\b/i,
   /\b(rajaram|lavudya|full.?stack|frontend|backend|database|devops|fastapi|nextjs|node)\b/i,
   /\b(about|who are you|what can you do|help me|navigate|section|page)\b/i,
@@ -130,9 +130,10 @@ export class ChatbotService {
   private async withRetry<T>(fn: () => Promise<T>, retries = this.MAX_RETRIES): Promise<T> {
     try {
       return await fn();
-    } catch (err: any) {
-      if (retries === 0) throw err;
-      if (err?.status >= 400 && err?.status < 500) throw err;
+    } catch (err: unknown) {
+      if (retries === 0 || (err instanceof Error && err.name === "AbortError")) throw err;
+      const status = err && typeof err === "object" && "status" in err ? err.status : undefined;
+      if (typeof status === "number" && status >= 400 && status < 500) throw err;
       await new Promise((r) =>
         setTimeout(r, this.RETRY_DELAY * (this.MAX_RETRIES - retries + 1))
       );
@@ -232,8 +233,7 @@ export class ChatbotService {
         if (!res.ok) {
           let msg = `Server error (${res.status})`;
           try { msg = (await res.json()).error ?? msg; } catch { /* ignore */ }
-          const e: any = new Error(msg);
-          e.status = res.status;
+          const e = Object.assign(new Error(msg), { status: res.status });
           throw e;
         }
 
@@ -268,13 +268,16 @@ export class ChatbotService {
 
         options?.onComplete?.(full);
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
+      if (options?.signal?.aborted || (err instanceof Error && err.name === "AbortError")) return;
       this.analytics.errors++;
       this.saveAnalytics();
-      options?.onError?.(err);
-      onChunk(
-        "I hit an error — please try again or email codeml862@gmail.com directly."
-      );
+      const error = err instanceof Error ? err : new Error(String(err));
+      options?.onError?.(error);
+      const status = "status" in error ? error.status : undefined;
+      onChunk(status === 429 || status === 503
+        ? error.message
+        : "I hit an error — please try again or email codeml862@gmail.com directly.");
     }
   }
 

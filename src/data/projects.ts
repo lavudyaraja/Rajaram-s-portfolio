@@ -1,15 +1,45 @@
 import { Project } from '../types/project';
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'katterprint',
+    title: 'KatterPrint — Website & App Development',
+    description: 'Built the complete KatterPrint website and developed its app, alongside full-stack printing workflows, admin and vendor dashboards, PDF processing, and Razorpay payments.',
+    longDescription: 'Implemented the complete KatterPrint website at katterprint.com and developed the KatterPrint app. Website and printing-platform work includes Next.js, React, TypeScript, Tailwind CSS, backend APIs, database integration, PDF uploads and processing, payment integration, file storage, and deployment.',
+    tags: ['Next.js', 'TypeScript', 'App Development', 'Razorpay', 'PDF Processing'],
+    githubUrl: '', demoUrl: 'https://katterprint.com/', imageUrl: '/images/katterprint.png',
+    category: 'fullstack', status: 'completed', featured: true,
+    technologies: { frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], backend: ['APIs', 'PDF Processing'], tools: ['Razorpay'] },
+  },
+  {
+    id: 'ai-meetings',
+    title: 'AI-Powered Meeting Management Platform',
+    description: 'Video conferencing with WebRTC, a synchronized whiteboard, and AI transcription, translation, and meeting summaries.',
+    longDescription: 'A React and Node.js video-conferencing application using WebRTC for peer-to-peer communication. Includes a collaborative whiteboard and AI-assisted speech, transcription, translation, and summarization workflows using the OpenAI API and Python.',
+    tags: ['React', 'Node.js', 'WebRTC', 'OpenAI API', 'Python'],
+    githubUrl: '', demoUrl: '', imageUrl: '',
+    category: 'ai', status: 'completed', date: '2025-11',
+    technologies: { frontend: ['React'], backend: ['Node.js', 'Python', 'WebRTC'], ai: ['OpenAI API', 'Transcription', 'Summarization'] },
+  },
+  {
+    id: 'ai-platform-frontend',
+    title: 'AI Platform Frontend — Agents & RAG',
+    description: 'A responsive interface for AI agents and retrieval-augmented generation, with voice input, real-time chat, and reusable components.',
+    longDescription: 'A Next.js and React frontend for agent and RAG workflows. Built with TypeScript and Tailwind CSS, including voice input, real-time chat, reusable UI components, and responsive layouts.',
+    tags: ['Next.js', 'React', 'TypeScript', 'RAG', 'AI Agents'],
+    githubUrl: '', demoUrl: 'https://rag-cite-source.vercel.app/', imageUrl: '/images/ai-agents-rag.png',
+    category: 'ai', status: 'in-progress', date: '2026-01',
+    technologies: { frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], ai: ['AI Agents', 'RAG'] },
+  },
  {
   id: '1',
-  title: "EvalAI - AI Assisted Semester Exam Evaluation System",
+  title: "AvalokAI - AI Assisted Semester Exam Evaluation System",
   description: "AI-powered semester exam evaluation platform with OCR, LLM-based grading, and teacher review workflows.",
-  longDescription: "EvalAI is a comprehensive AI-assisted exam evaluation system built with Next.js 14 and TypeScript. It enables teachers to upload student answer PDFs, extract handwritten text using OCR, evaluate answers using LLMs via Groq, and review results through an advanced split-screen approval interface. The platform features dashboard analytics, confidence scoring, teacher overrides, and scalable cloud deployment.",
+  longDescription: "AvalokAI is a comprehensive AI-assisted exam evaluation system built with Next.js 14 and TypeScript. It enables teachers to upload student answer PDFs, extract handwritten text using OCR, evaluate answers using LLMs via Groq, and review results through an advanced split-screen approval interface. The platform features dashboard analytics, confidence scoring, teacher overrides, and scalable cloud deployment.",
   tags: ["Next.js", "TypeScript", "MongoDB", "PostgreSQL", "Groq", "OCR", "AI/ML"],
-  githubUrl: "https://github.com/lavudyaraja/Evaluation-paper-assignment.git",
-  demoUrl: "https://evaluation-paper-assignment.vercel.app/",
-  imageUrl: "./images/evalai.png",
+  githubUrl: "",
+  demoUrl: "",
+  imageUrl: "/images/avalok-ai.png",
   category: "ai",
   featured: true,
   stats: { stars: 0, forks: 0, issues: 0 },
@@ -61,35 +91,7 @@ export const PROJECTS: Project[] = [
     tools: ["Docker", "Vercel", "Git", "Joblib"]
   }
 },
- {
-  id: '8',
-  title: "UniBrain - Comprehensive Educational Management System",
-  description: "A full-scale educational management and LMS platform with multi-role access including students, teachers, department admins, and super admins built using Next.js and PostgreSQL.",
-  longDescription: "UniBrain is a modern full-stack educational management system designed to streamline academic operations for colleges and universities. It provides role-based dashboards for students, teachers, department administrators, college admins, and super admins. Features include learning dashboards, assessment management, real-time communication, analytics reporting, LMS content delivery, and institutional management powered by Next.js, PostgreSQL, and NextAuth.js.",
-  tags: ["Next.js", "TypeScript", "PostgreSQL", "NextAuth", "LMS"],
-  githubUrl: "https://github.com/lavudyaraja/Education-platform.git",
-  demoUrl: "https://education-platform-lilac-five.vercel.app/",
-  imageUrl: "./images/unibrain.png",
-  category: "web",
-  stats: { stars: 210, forks: 35, issues: 9 },
-  date: "2026-02",
-  status: "completed",
-  duration: "5 months",
-  teamSize: 1,
-  achievements: [
-    "Built multi-role educational platform with 5 user hierarchies",
-    "Implemented full LMS with assessments, analytics, and messaging",
-    "Developed secure authentication using NextAuth.js",
-    "Designed scalable academic management architecture"
-  ],
-  technologies: {
-    frontend: ["Next.js 16", "React", "TypeScript", "TailwindCSS", "Radix UI"],
-    backend: ["Next.js API Routes", "Node.js"],
-    database: ["PostgreSQL", "Drizzle ORM"],
-    auth: ["NextAuth.js"],
-    tools: ["Supabase", "Recharts", "React Hook Form", "Zod", "ESLint"]
-  }
-},
+
   {
   id: '9',
   title: "Maternal Health Risk Predictor",
@@ -119,44 +121,16 @@ export const PROJECTS: Project[] = [
     tools: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Joblib"]
   }
 },
-  {
-  id: '10',
-  title: "Community Hub - Data Submission & Validation Platform",
-  description: "A full-stack data submission and moderation platform with automated validation workflows, admin dashboards, and secure authentication built using Next.js and PostgreSQL.",
-  longDescription: "Community Hub is a scalable full-stack platform designed for managing community-driven data submissions with automated and manual validation workflows. Built with Next.js 16, TypeScript, and PostgreSQL (Neon), it features role-based dashboards, secure authentication, file uploads (images, audio, video, documents), and an admin moderation system. The platform enables structured data collection, approval pipelines, and efficient content governance through modern web architecture.",
-  tags: ["Next.js", "TypeScript", "PostgreSQL", "Neon", "Full Stack"],
-  githubUrl: "https://github.com/lavudyaraja/community-hub.git",
-  demoUrl: "https://community-hub-cyan.vercel.app",
-  imageUrl: "./images/communityhub.png",
-  category: "web",
-  stats: { stars: 0, forks: 0, issues: 0 },
-  date: "2026-01",
-  status: "completed",
-  duration: "2 months",
-  teamSize: 1,
-  achievements: [
-    "Built role-based data submission and validation system",
-    "Implemented admin moderation workflows with approval pipeline",
-    "Integrated PostgreSQL database using Neon for scalable storage",
-    "Developed secure authentication and protected API routes"
-  ],
-  technologies: {
-    frontend: ["Next.js 16", "React", "TypeScript", "TailwindCSS", "Shadcn UI"],
-    backend: ["Next.js API Routes", "Node.js"],
-    database: ["PostgreSQL (Neon)"],
-    auth: ["Custom Auth / Secure Sessions"],
-    tools: ["Vercel", "Lucide React", "Turbopack"]
-  }
-},
+
  {
   id: '11',
-  title: "Lavudya Raja - Next.js Developer Portfolio",
-  description: "A modern, high-performance developer portfolio with advanced UI animations, multiple navigation themes, and interactive project showcases built using Next.js 16.",
-  longDescription: "A cutting-edge fully responsive developer portfolio showcasing modern web engineering and AI project experience. Built with Next.js 16, TypeScript, and TailwindCSS, the platform features multiple futuristic navigation themes, animated hero sections, interactive skills visualization, 3D project displays, and optimized performance architecture. Designed with advanced UI/UX principles, smooth animations, SEO optimization, and scalable component-based structure for professional branding.",
+  title: "Rajaram Lavudya - Next.js Developer Portfolio",
+  description: "The portfolio you are exploring: a responsive Next.js website with an interactive skills universe, project showcases, certificate previews, and a portfolio AI assistant.",
+  longDescription: "Designed and built this portfolio with Next.js 16, React, TypeScript, and Tailwind CSS. Features include a responsive floating navigation dock, an interactive skills universe, project filtering, a certificate carousel with image previews, technical articles, and a dedicated Hire Me page. A Groq-powered assistant answers portfolio questions through streaming API responses. The interface adapts to mobile screens and respects reduced-motion preferences.",
   tags: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion", "Portfolio"],
   githubUrl: "https://github.com/lavudyaraja/Rajaram-s-portfolio.git",
   demoUrl: "https://www.lavudyaraja.in/",
-  imageUrl: "./images/portfolio.png",
+  imageUrl: "/images/portfolio-current.png",
   category: "web",
   stats: { stars: 60, forks: 8, issues: 1 },
   date: "2026-02",
@@ -164,9 +138,9 @@ export const PROJECTS: Project[] = [
   duration: "2 months",
   teamSize: 1,
   achievements: [
-    "Designed multi-theme futuristic portfolio with 5 navigation styles",
-    "Built interactive project and skills visualization system",
-    "Implemented advanced animations using Framer Motion",
+    "Designed a responsive floating dock and app-style navigation menu",
+    "Built the interactive skills universe, project gallery, and certificate carousel",
+    "Integrated a streaming portfolio assistant with Groq",
     "Optimized performance with Next.js App Router architecture"
   ],
   technologies: {
@@ -176,18 +150,60 @@ export const PROJECTS: Project[] = [
     design: ["Lucide React", "Responsive Grid Systems"],
     tools: ["Vercel", "ESLint", "PostCSS"]
   }
+},
+ {
+  id: '12',
+  title: "TomatoGuard AI - Forensic Pathological Intelligence",
+  description: "A hyper-sophisticated agricultural pathology platform powered by Multimodal Vision Transformers (MaxViT, CoAtNet, NextViT) and Explainable AI (XAI) to classify tomato leaf diseases with 98% accuracy.",
+  longDescription: "TomatoGuard AI is a state-of-the-art diagnostic ecosystem that transforms agricultural pathology. Using a multi-model ensemble (MaxViT, CoAtNet, NextViT) and Explainable AI (XAI) with attention rollout, it classifies 10 classes of tomato leaf diseases with 98% accuracy. The platform features prediction confidence analysis, disease severity assessment (grad-CAM heatmap analysis), and Smart Confusion warnings. It integrates Llama 4 Scout Vision for real-time pathology reports and Neon DB for persistence.",
+  tags: ["Next.js", "FastAPI", "PyTorch", "Vision Transformers", "Explainable AI (XAI)", "PostgreSQL"],
+  githubUrl: "https://github.com/lavudyaraja/Tomatoguard-ai.git",
+  demoUrl: "https://tomatoguard-ai.vercel.app/",
+  imageUrl: "/images/tomatoguard.png",
+  category: "ai",
+  featured: true,
+  stats: { stars: 85, forks: 10, issues: 0 },
+  date: "2026-06",
+  status: "completed",
+  duration: "3 months",
+  teamSize: 1,
+  achievements: [
+    "Built multi-model ensemble using MaxViT, CoAtNet, and NextViT architectures",
+    "Achieved 98% classification accuracy across 10 distinct pathological leaf classes",
+    "Implemented attention-rollout and Grad-CAM for dual-perspective explainability (XAI)",
+    "Developed prediction confidence metrics, uncertainty scoring, and disease severity assessment",
+    "Integrated Llama 4 Scout Vision for generating clinical-grade treatment protocols"
+  ],
+  technologies: {
+    frontend: ["Next.js 16.2", "React 19", "TypeScript", "TailwindCSS 4", "Framer Motion", "Shadcn/ui"],
+    backend: ["FastAPI", "Python", "REST API", "Uvicorn"],
+    database: ["PostgreSQL (Neon DB)", "Cloudinary V2"],
+    ai: ["PyTorch", "Computer Vision", "Transformers", "Groq API"],
+    tools: ["Git", "Docker", "Hugging Face Spaces"]
+  }
 }
 ];
 
 export const SIMPLE_PROJECTS = [
  {
+  id: '12',
+  title: "TOMATOGUARD AI - FORENSIC PATHOLOGICAL INTELLIGENCE",
+  description: "A hyper-sophisticated agricultural pathology platform powered by Multimodal Vision Transformers (MaxViT, CoAtNet, NextViT) and Explainable AI (XAI) to classify tomato leaf diseases with 98% accuracy.",
+  tags: ["Nextjs", "FastAPI", "PyTorch", "XAI", "PostgreSQL"],
+  githubUrl: "https://github.com/lavudyaraja/Tomatoguard-ai.git",
+  demoUrl: "https://tomatoguard-ai.vercel.app/",
+  imageUrl: "/images/tomatoguard.png",
+  color: "red",
+  featured: true
+},
+ {
   id: '7',
-  title: "EVALAI - AI ASSISTED SEMESTER EXAM EVALUATION SYSTEM",
+  title: "AVALOKAI - AI ASSISTED SEMESTER EXAM EVALUATION SYSTEM",
   description: "A comprehensive AI-powered exam evaluation platform that allows teachers to upload answer PDFs, extract text using OCR, generate AI-based marks with confidence scoring, and review evaluations through an intuitive split-screen workflow.",
   tags: ["Nextjs", "Typescript", "Groq", "OCR", "MongoDB", "PostgreSQL"],
-  githubUrl: "https://github.com/your-repo/evalai-exam-system",
-  demoUrl: "https://your-evalai-demo.vercel.app/",
-  imageUrl: "./images/evalai.png",
+  githubUrl: "",
+  demoUrl: "",
+  imageUrl: "/images/avalok-ai.png",
   color: "indigo",
   featured: true
 },
