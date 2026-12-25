@@ -29,7 +29,7 @@ export default function BlogSection() {
       <div className={styles.list}>
         {posts.map(post => <motion.article key={post.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reducedMotion ? 0 : .25 }} className={styles.note}><span className={styles.number}>{String(POSTS.indexOf(post) + 1).padStart(2, "0")}</span><div className={styles.noteContent}><div className={styles.noteMeta}><span>{post.category}</span><span>{readingTime(post)}</span></div><h3 className={portfolioDisplay.className}><Link href={`/blog/${post.id}`}>{post.title}</Link></h3><p>{post.preview}</p><Link href={`/blog/${post.id}`} className={styles.textLink}>Read article <ArrowRight size={14} /></Link></div><BookOpen size={18} className={styles.noteIcon} /></motion.article>)}
       </div>
-      <footer className={styles.footer}><div><span className={styles.smallLabel}>PREFER TO WATCH?</span><p className={portfolioDisplay.className}>Learn with me at The Basics Room.</p></div><a href="https://www.youtube.com/@thebasicsroom" target="_blank" rel="noopener noreferrer">Explore YouTube <ArrowUpRight size={17} /></a></footer>
+      <footer className={styles.footer}><div><span className={styles.smallLabel}>PREFER TO WATCH?</span><p className={portfolioDisplay.className}>Learn with me at ByteYaar.</p></div><a href="https://www.youtube.com/@thebyteyaar" target="_blank" rel="noopener noreferrer">Explore YouTube <ArrowUpRight size={17} /></a></footer>
     </div>
   </section>;
 }

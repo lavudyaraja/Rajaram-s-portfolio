@@ -9,12 +9,12 @@ import styles from "./BottomNav.module.css";
 
 const items = [
   { id: "home", label: "Home", href: "/", icon: Home, primary: true },
-  { id: "about", label: "About", href: "#about", icon: UserRound, primary: true },
-  { id: "experience", label: "Experience", href: "#experience", icon: Briefcase },
-  { id: "education", label: "Education", href: "#education", icon: GraduationCap },
-  { id: "skills", label: "Skills", href: "#skills", icon: Brain, primary: true },
   { id: "projects", label: "Projects", href: "#projects", icon: FolderKanban, primary: true },
-  { id: "blog", label: "Articles", href: "#blog", icon: BookOpen },
+  { id: "experience", label: "Experience", href: "#experience", icon: Briefcase },
+  { id: "about", label: "About", href: "#about", icon: UserRound, primary: true },
+  { id: "skills", label: "Skills", href: "#skills", icon: Brain, primary: true },
+  { id: "tokenloom", label: "TokenLoom", href: "#tokenloom", icon: BookOpen },
+  { id: "education", label: "Education", href: "#education", icon: GraduationCap },
   { id: "certificates", label: "Certifications", href: "#certificates", icon: Award },
   { id: "resume", label: "Resume", href: PROFILE.resume, icon: Download },
   { id: "contact", label: "Hire Me", href: "/hireme/", icon: ArrowUpRight, primary: true },

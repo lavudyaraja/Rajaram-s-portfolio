@@ -12,14 +12,34 @@ export const PROJECTS: Project[] = [
     technologies: { frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], backend: ['APIs', 'PDF Processing'], tools: ['Razorpay'] },
   },
   {
-    id: 'ai-meetings',
-    title: 'AI-Powered Meeting Management Platform',
-    description: 'Video conferencing with WebRTC, a synchronized whiteboard, and AI transcription, translation, and meeting summaries.',
-    longDescription: 'A React and Node.js video-conferencing application using WebRTC for peer-to-peer communication. Includes a collaborative whiteboard and AI-assisted speech, transcription, translation, and summarization workflows using the OpenAI API and Python.',
-    tags: ['React', 'Node.js', 'WebRTC', 'OpenAI API', 'Python'],
-    githubUrl: '', demoUrl: '', imageUrl: '',
-    category: 'ai', status: 'completed', date: '2025-11',
-    technologies: { frontend: ['React'], backend: ['Node.js', 'Python', 'WebRTC'], ai: ['OpenAI API', 'Transcription', 'Summarization'] },
+    id: 'quicklywash',
+    title: 'Quicklywash — Laundry Pickup & Delivery Platform',
+    description: 'A laundry booking platform built for a client: customers book pickups, pay, and track orders, while admins, staff, and riders work from one dashboard.',
+    longDescription: 'A client project built with Next.js, React, TypeScript, and PostgreSQL on AWS RDS through Prisma. It includes booking and pickup slots, cash and Razorpay payments, order tracking, email sign-in and Google sign-in, and an operations dashboard. Roles are enforced on the server, requests are rate limited, and payment webhooks are verified by signature.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS RDS', 'Razorpay'],
+    githubUrl: '', demoUrl: 'https://quicklywash.com/', imageUrl: '/images/quicklywash.png',
+    category: 'fullstack', status: 'completed', featured: true, date: '2026-12',
+    technologies: { frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], backend: ['API Routes', 'Prisma'], database: ['PostgreSQL (AWS RDS)'], tools: ['Razorpay'] },
+  },
+  {
+    id: 'tokenloom',
+    title: 'TokenLoom — Learn How LLMs Work',
+    description: 'A free learning platform for AI engineering: a 36-lesson path from basic math to building a mini GPT, with interactive labs.',
+    longDescription: 'TokenLoom pairs written lessons with hands-on labs. Learners can run Python in the browser, explore 3D Transformer views, and see what attention looks at in a sentence. It also has machine learning, deep learning, and Transformer courses. Built with Next.js, React, TypeScript, Tailwind CSS, Prisma, KaTeX, and Three.js, with Python scripts that train the lesson models.',
+    tags: ['Next.js', 'TypeScript', 'Python', 'Transformers', 'Three.js'],
+    githubUrl: '', demoUrl: 'https://llmlearning-six.vercel.app/', imageUrl: '/images/tokenloom.png',
+    category: 'ai', status: 'in-progress', featured: true, date: '2026-12',
+    technologies: { frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js'], backend: ['Prisma'], ai: ['Pythia-14M', 'Pyodide'] },
+  },
+  {
+    id: 'agent-company',
+    title: 'Agent Company — Multi-Agent AI System',
+    description: 'Five AI agents (CEO, CTO, developer, HR, and marketing) take a product idea and produce plans, starter code, and launch copy.',
+    longDescription: 'A multi-agent system built with CrewAI and Groq. Each agent gets its tools through MCP servers. A Go API queues jobs over NATS for Python workers, and a Next.js dashboard shows the agents, their progress, and the finished reports.',
+    tags: ['CrewAI', 'Python', 'MCP', 'Go', 'Next.js'],
+    githubUrl: '', demoUrl: '', imageUrl: '/images/agent-company.png',
+    category: 'ai', status: 'in-progress', date: '2026',
+    technologies: { frontend: ['Next.js', 'React'], backend: ['Go', 'NATS', 'Python'], ai: ['CrewAI', 'Groq', 'MCP'] },
   },
   {
     id: 'ai-platform-frontend',
@@ -34,7 +54,7 @@ export const PROJECTS: Project[] = [
  {
   id: '1',
   title: "AvalokAI - AI Assisted Semester Exam Evaluation System",
-  description: "AI-powered semester exam evaluation platform with OCR, LLM-based grading, and teacher review workflows.",
+  description: "Reads handwritten exam answers with a vision model, grades them against the rubric, and lets the teacher review every mark.",
   longDescription: "AvalokAI is a comprehensive AI-assisted exam evaluation system built with Next.js 14 and TypeScript. It enables teachers to upload student answer PDFs, extract handwritten text using OCR, evaluate answers using LLMs via Groq, and review results through an advanced split-screen approval interface. The platform features dashboard analytics, confidence scoring, teacher overrides, and scalable cloud deployment.",
   tags: ["Next.js", "TypeScript", "MongoDB", "PostgreSQL", "Groq", "OCR", "AI/ML"],
   githubUrl: "",
@@ -59,66 +79,6 @@ export const PROJECTS: Project[] = [
     database: ["PostgreSQL (Neon)", "MongoDB"],
     ai: ["Groq LLM", "Tesseract.js", "EasyOCR", "PDF.js"],
     tools: ["Vercel", "ESLint", "Prettier"]
-  }
-},
-
- {
-  id: '2',
-  title: "Machine Learning Framework Setup",
-  description: "A comprehensive full-stack machine learning platform with preprocessing pipeline, model training, evaluation, and deployment using Next.js and FastAPI.",
-  longDescription: "A production-ready full-stack ML framework that enables dataset upload, automated preprocessing, model training, evaluation, and deployment. Built with Next.js 16 and FastAPI, it provides a complete end-to-end machine learning workflow including missing value handling, feature engineering, hyperparameter tuning, cross-validation, ROC/AUC analysis, and real-time inference APIs.",
-  tags: ["Next.js", "TypeScript", "FastAPI", "Scikit-learn", "Machine Learning"],
-  githubUrl: "https://github.com/lavudyaraja/Machine-learning-platform.git",
-  demoUrl: "https://ml-framework-demo.vercel.app",
-  imageUrl: "./images/mlframework.png",
-  category: "ai",
-  stats: { stars: 120, forks: 18, issues: 4 },
-  date: "2026-01",
-  status: "completed",
-  duration: "4 months",
-  teamSize: 1,
-  achievements: [
-    "Built end-to-end ML pipeline with 7-step preprocessing workflow",
-    "Implemented automated model training and hyperparameter tuning",
-    "Developed real-time inference API using FastAPI",
-    "Created interactive dataset upload and exploration system"
-  ],
-  technologies: {
-    frontend: ["Next.js 16", "TypeScript", "TailwindCSS", "Framer Motion", "Shadcn/ui"],
-    backend: ["FastAPI", "Python", "REST API"],
-    database: ["Local Storage / Optional PostgreSQL"],
-    ai: ["Scikit-learn", "Pandas", "NumPy"],
-    tools: ["Docker", "Vercel", "Git", "Joblib"]
-  }
-},
-
-  {
-  id: '9',
-  title: "Maternal Health Risk Predictor",
-  description: "A machine learning-powered healthcare web application that predicts maternal pregnancy risk levels using patient vitals and medical history.",
-  longDescription: "Maternal Health Risk Predictor is a machine learning-based healthcare application that classifies pregnancy risk into Low, Mid, and High categories using multiple ML algorithms. Built with Streamlit, Scikit-learn, and TensorFlow, the system enables real-time predictions, probability analysis, and clinical recommendations based on patient medical data. The platform supports multiple models including Logistic Regression, SVM, Decision Tree, Random Forest, and MLP neural networks with interactive dashboards and model comparison features.",
-  tags: ["Python", "Machine Learning", "Streamlit", "TensorFlow", "Scikit-learn", "Healthcare AI"],
-  githubUrl: "https://github.com/lavudyaraja/Maternal_Health_Risk_Predictor_Hackathon.git",
-  demoUrl: "https://maternalhealthriskpredictorhackathon-kup8dpffq3nxqfsqfh4o.streamlit.app/",
-  imageUrl: "./images/maternalhealth.png",
-  category: "ai",
-  stats: { stars: 95, forks: 12, issues: 2 },
-  date: "2025-12",
-  status: "completed",
-  duration: "2 months",
-  teamSize: 1,
-  achievements: [
-    "Developed multi-model maternal risk prediction system",
-    "Achieved ~97% accuracy using Logistic Regression and SVM",
-    "Implemented real-time clinical risk assessment dashboard",
-    "Built interactive healthcare UI with Streamlit"
-  ],
-  technologies: {
-    frontend: ["Streamlit"],
-    backend: ["Python"],
-    ai: ["Scikit-learn", "TensorFlow", "Random Forest", "SVM", "MLP"],
-    database: ["Local Dataset"],
-    tools: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Joblib"]
   }
 },
 
@@ -154,7 +114,7 @@ export const PROJECTS: Project[] = [
  {
   id: '12',
   title: "TomatoGuard AI - Forensic Pathological Intelligence",
-  description: "A hyper-sophisticated agricultural pathology platform powered by Multimodal Vision Transformers (MaxViT, CoAtNet, NextViT) and Explainable AI (XAI) to classify tomato leaf diseases with 98% accuracy.",
+  description: "Classifies tomato leaf diseases with Vision Transformers at 98% accuracy, and shows heatmaps of where the model looked.",
   longDescription: "TomatoGuard AI is a state-of-the-art diagnostic ecosystem that transforms agricultural pathology. Using a multi-model ensemble (MaxViT, CoAtNet, NextViT) and Explainable AI (XAI) with attention rollout, it classifies 10 classes of tomato leaf diseases with 98% accuracy. The platform features prediction confidence analysis, disease severity assessment (grad-CAM heatmap analysis), and Smart Confusion warnings. It integrates Llama 4 Scout Vision for real-time pathology reports and Neon DB for persistence.",
   tags: ["Next.js", "FastAPI", "PyTorch", "Vision Transformers", "Explainable AI (XAI)", "PostgreSQL"],
   githubUrl: "https://github.com/lavudyaraja/Tomatoguard-ai.git",
@@ -182,72 +142,4 @@ export const PROJECTS: Project[] = [
     tools: ["Git", "Docker", "Hugging Face Spaces"]
   }
 }
-];
-
-export const SIMPLE_PROJECTS = [
- {
-  id: '12',
-  title: "TOMATOGUARD AI - FORENSIC PATHOLOGICAL INTELLIGENCE",
-  description: "A hyper-sophisticated agricultural pathology platform powered by Multimodal Vision Transformers (MaxViT, CoAtNet, NextViT) and Explainable AI (XAI) to classify tomato leaf diseases with 98% accuracy.",
-  tags: ["Nextjs", "FastAPI", "PyTorch", "XAI", "PostgreSQL"],
-  githubUrl: "https://github.com/lavudyaraja/Tomatoguard-ai.git",
-  demoUrl: "https://tomatoguard-ai.vercel.app/",
-  imageUrl: "/images/tomatoguard.png",
-  color: "red",
-  featured: true
-},
- {
-  id: '7',
-  title: "AVALOKAI - AI ASSISTED SEMESTER EXAM EVALUATION SYSTEM",
-  description: "A comprehensive AI-powered exam evaluation platform that allows teachers to upload answer PDFs, extract text using OCR, generate AI-based marks with confidence scoring, and review evaluations through an intuitive split-screen workflow.",
-  tags: ["Nextjs", "Typescript", "Groq", "OCR", "MongoDB", "PostgreSQL"],
-  githubUrl: "",
-  demoUrl: "",
-  imageUrl: "/images/avalok-ai.png",
-  color: "indigo",
-  featured: true
-},
-
- {
-  id: '8',
-  title: "MACHINE LEARNING FRAMEWORK SETUP - FULL STACK ML PIPELINE",
-  description: "A full-stack machine learning framework built with Next.js, TypeScript, and FastAPI providing complete ML workflow including preprocessing, model training, evaluation, and real-time deployment.",
-  tags: ["Nextjs", "Typescript", "FastAPI", "Scikit-learn", "Pandas", "ML"],
-  githubUrl: "https://github.com/your-repo/ml-framework",
-  demoUrl: "https://your-ml-framework.vercel.app/",
-  imageUrl: "./images/mlframework.png",
-  color: "green",
-  featured: true
-},
-
-  {
-    id: '9',
-    title: "Task Management App",
-    description: "A collaborative task management application with real-time updates, team collaboration features, and advanced project tracking capabilities.",
-    tags: ["Vue.js", "Firebase", "Socket.io", "Vuetify"],
-    githubUrl: "https://github.com/your/taskmanager",
-    demoUrl: "https://taskmanager-demo.com",
-    imageUrl: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=center",
-    color: "orange"
-  },
-  {
-    id: '10',
-    title: "Weather Dashboard",
-    description: "An interactive weather dashboard providing real-time weather data, forecasts, and climate analytics with beautiful data visualizations.",
-    tags: ["React", "D3.js", "OpenWeather API", "Chart.js"],
-    githubUrl: "https://github.com/your/weather-dashboard",
-    demoUrl: "https://weather-dashboard.com",
-    imageUrl: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop&crop=center",
-    color: "cyan"
-  },
-  {
-    id: '11',
-    title: "Social Media Analytics",
-    description: "A comprehensive social media analytics platform that tracks engagement, analyzes trends, and provides actionable insights for content creators.",
-    tags: ["Angular", "Python", "FastAPI", "PostgreSQL"],
-    githubUrl: "https://github.com/your/social-analytics",
-    demoUrl: "https://social-analytics-demo.com",
-    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center",
-    color: "purple"
-  }
 ];

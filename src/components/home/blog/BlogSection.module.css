@@ -102,3 +102,4 @@
 .takeaways ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .takeaways li { position: relative; padding-left: 13px; color: #64715d; font-size: 10px; line-height: 1.6; }
 .takeaways li::before { content: ""; position: absolute; left: 0; top: .6em; width: 4px; height: 4px; border-radius: 50%; background: #8aa86d; }
+

@@ -202,10 +202,6 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
           </div>
         )}
         <div className="flex gap-2 w-full">
-          <a href="https://calendly.com/raja" target="_blank" rel="noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 font-mono text-xs transition-all duration-200">
-            Calendly <ExternalLink size={10} />
-          </a>
           <button onClick={onClose}
             className="flex-1 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-black font-bold text-xs transition-all duration-200">
             Close
@@ -294,10 +290,6 @@ function MeetingPanel({ onClose }: { onClose: () => void }) {
             className="w-full py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 disabled:bg-slate-200 disabled:text-slate-600 text-black font-bold text-xs transition-all duration-200 flex items-center justify-center gap-2">
             Continue <ChevronRight size={13} />
           </button>
-          <a href="https://calendly.com/raja" target="_blank" rel="noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-slate-900 font-mono text-xs transition-all duration-200">
-            Or book on Calendly <ExternalLink size={11} />
-          </a>
         </>
       )}
 
@@ -460,7 +452,7 @@ export default function Chatbot({ isOpen: controlled, onToggle }: ChatbotProps) 
     if (!msg || loading) return;
 
     // Check for meeting intent
-    const meetingIntent = /\b(schedule|book|meeting|call|calendly|appointment|talk|chat live)\b/i.test(msg);
+    const meetingIntent = /\b(schedule|book|meeting|call|appointment|talk|chat live)\b/i.test(msg);
     if (meetingIntent && !showMeeting) {
       setMeeting(true);
       const userMsg = createUserMessage(msg);

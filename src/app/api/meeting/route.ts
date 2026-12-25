@@ -287,17 +287,6 @@ function userEmailHtml(b: MeetingBooking) {
             </td>
           </tr>
 
-          <!-- Calendly fallback -->
-          <tr>
-            <td style="padding:20px 32px;">
-              <p style="color:#52525b;font-size:12px;margin:0 0 12px;">Can't wait? Book instantly on Calendly:</p>
-              <a href="https://calendly.com/raja"
-                 style="display:inline-block;background:transparent;color:#a3e635;font-size:12px;font-weight:700;padding:10px 20px;border:1px solid rgba(163,230,53,0.3);border-radius:10px;text-decoration:none;">
-                Open Calendly →
-              </a>
-            </td>
-          </tr>
-
           <!-- Footer -->
           <tr>
             <td style="padding:20px 32px 32px;border-top:1px solid #27272a;">
@@ -394,8 +383,7 @@ export async function POST(req: NextRequest) {
           ``,
           `Rajaram will confirm within 24 hours.`,
           ``,
-          `You can also book instantly at: https://calendly.com/raja`,
-          `Or email directly: codeml862@gmail.com`,
+          `You can also email directly: codeml862@gmail.com`,
         ].join("\n"),
       }),
     ]);

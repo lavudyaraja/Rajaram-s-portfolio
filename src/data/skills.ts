@@ -45,6 +45,5 @@ export const SKILLS = [
   "npm",
   "Yarn",
   "Claude",
-  "Cursor",
   "ChatGPT"
 ] as const;

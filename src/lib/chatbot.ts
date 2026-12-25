@@ -42,8 +42,8 @@ const OFF_TOPIC_PATTERNS = [
 // Phrases that are clearly portfolio-relevant (never block these)
 const PORTFOLIO_SAFE_PATTERNS = [
   /\b(project|skill|tech|stack|react|python|machine learning|ml|ai|resume|cv|hire|job|internship)\b/i,
-  /\b(certificate|education|experience|contact|email|github|linkedin|youtube|upwork|basicroom|katterprint|claude|cursor|chatgpt|portfolio|website)\b/i,
-  /\b(schedule|meeting|call|book|calendly|appointment|work together)\b/i,
+  /\b(certificate|education|experience|contact|email|github|linkedin|youtube|upwork|byteyaar|katterprint|claude|chatgpt|portfolio|website)\b/i,
+  /\b(schedule|meeting|call|book|appointment|work together)\b/i,
   /\b(rajaram|lavudya|full.?stack|frontend|backend|database|devops|fastapi|nextjs|node)\b/i,
   /\b(about|who are you|what can you do|help me|navigate|section|page)\b/i,
 ];

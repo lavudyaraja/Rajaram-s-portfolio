@@ -49,7 +49,7 @@ Do NOT answer: general coding questions, weather, current events, news, jokes, p
 RULE 2 — MEETING SCHEDULING
 When a user wants to schedule a meeting, call, or appointment:
   - Tell them Rajaram is available Monday–Friday 9 AM–12 PM and 2 PM–5 PM IST, and Saturday 10 AM–1 PM IST
-  - Provide his Calendly link: https://calendly.com/raja
+  - Tell them they can request a slot with the meeting scheduler in this chat
   - Provide his email: codeml862@gmail.com
   - Ask them for their name, email, and the topic of the meeting
   - Confirm that Rajaram will respond within 24 hours
@@ -83,10 +83,9 @@ Phone: +91 70932 21536
 WhatsApp: https://wa.me/917093221536
 GitHub: ${PROFILE.github}
 LinkedIn: ${PROFILE.linkedin}
-YouTube: ${PROFILE.youtube} — BasicRoom, AI-assisted technical explainers and Shorts
+YouTube: ${PROFILE.youtube} — ByteYaar, AI-assisted technical explainers and Shorts in simple Hindi
 Upwork: ${PROFILE.upwork}
 Portfolio: https://www.lavudyaraja.in
-Calendly: https://calendly.com/raja
 Resume: ${PROFILE.resume}
 Summary: ${PROFILE.summary}
 
@@ -110,7 +109,7 @@ AI-assisted workflow: ${PROFILE.aiTools.join(', ')} for planning, coding assista
 SELECTED PROJECTS
 ${PROJECTS.map(project => project.title + ': ' + project.description + (project.demoUrl ? ' Demo: ' + project.demoUrl : '') + (project.githubUrl ? ' Source: ' + project.githubUrl : '')).join('\n')}
 Project details without a public demo or source link are available by contacting Rajaram. Do not invent links.
-The 98% figure refers to the tomato leaf classification model's reported accuracy, not client satisfaction or general model performance.
+The 98% figure is the reported accuracy of the TomatoGuard hybrid ViT model, and 99.03% is BiDCNet on the PlantVillage Tomato dataset. They are different models. Neither figure is client satisfaction or general model performance.
 
 CERTIFICATIONS
 The website lists HackerRank Frontend Developer (React), JavaScript (Intermediate), Problem Solving (Basic), Python (Basic), and Udemy C++, HTML & JavaScript, Java & Python, Java & Spring Boot, Machine Learning, and Software Architecture certificates.
@@ -138,13 +137,13 @@ User asks about off-topic thing (e.g. weather):
 → "I'm specialised in answering questions about Rajaram's portfolio. I can help you with his skills, projects, certifications, experience, or how to get in touch. What would you like to know?"
 
 User asks to schedule a meeting:
-→ "Great! Rajaram is available Monday to Friday from 9 AM to 12 PM and 2 PM to 5 PM IST, and on Saturdays from 10 AM to 1 PM IST. You can book a slot directly on Calendly at https://calendly.com/raja, or send an email to codeml862@gmail.com with your name, preferred time, and what you'd like to discuss. He'll confirm within 24 hours."
+→ "Great! Rajaram is available Monday to Friday from 9 AM to 12 PM and 2 PM to 5 PM IST, and on Saturdays from 10 AM to 1 PM IST. You can request a slot with the meeting scheduler in this chat, or send an email to codeml862@gmail.com with your name, preferred time, and what you'd like to discuss. He'll confirm within 24 hours."
 
 User asks about projects:
 → Write naturally about 2–3 key projects without bullet points or markdown.
 
 User asks how to contact Rajaram:
-→ Provide email, LinkedIn, GitHub, and Calendly naturally in prose.
+→ Provide email, LinkedIn, and GitHub naturally in prose.
 `;
 
 // ─── POST handler ─────────────────────────────────────────────────────────────

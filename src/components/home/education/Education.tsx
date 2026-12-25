@@ -1,14 +1,14 @@
 "use client";
 
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
-import { ArrowDownRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap, MapPin, School, University } from "lucide-react";
+import { ArrowUpRight, BookOpen, MapPin, University } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import styles from "./Education.module.css";
 
-const COURSEWORK = ["Data Structures & Algorithms", "Machine Learning", "Web Development", "Database Management Systems", "Software Engineering", "Computer Networks", "Artificial Intelligence"];
-const FOUNDATIONS = [
-  { number: "02", level: "Higher secondary", period: "2019 – 2021", degree: "Intermediate — MPC", institution: "TTWREIS COE Boys Narsapur", subjects: "Mathematics, Physics & Chemistry", score: "91%", icon: GraduationCap },
-  { number: "03", level: "Secondary school", period: "2018 – 2019", degree: "Secondary School Certificate", institution: "ZPHS Boys No-2 Pargi", subjects: "A foundation in science and mathematics", score: "83%", icon: School },
+const COURSEWORK = ["Data Structures & Algorithms", "Machine Learning", "Database Management Systems", "Artificial Intelligence"];
+const SCHOOLS = [
+  { period: "2019 – 2021", name: "Intermediate (MPC), TTWREIS COE Boys Narsapur", score: "91%" },
+  { period: "2018 – 2019", name: "SSC, ZPHS Boys No-2 Pargi", score: "83%" },
 ];
 
 export default function Education() {
@@ -18,9 +18,8 @@ export default function Education() {
   return (
     <section id="education" aria-labelledby="education-heading" className={`${portfolioBody.className} ${styles.section}`}>
       <div className={styles.container}>
-        <div className={styles.sectionLabel}><span aria-hidden="true">03 /</span> Education <ArrowDownRight size={16} aria-hidden="true" /></div>
         <header className={styles.header}>
-          <div><p className={styles.eyebrow}>The foundations behind the work</p><h2 id="education-heading" className={`${portfolioDisplay.className} ${styles.heading}`}>Academic <span>journey.</span></h2></div>
+          <div><h2 id="education-heading" className={`${portfolioDisplay.className} ${styles.heading}`}>Academic <span>journey.</span></h2></div>
           <p className={styles.intro}>From a curiosity for mathematics and science to building with computer science.</p>
         </header>
 
@@ -48,21 +47,10 @@ export default function Education() {
               </ol>
             </div>
           </div>
-          <details className={styles.coursework}>
-            <summary><span><BookOpen size={15} aria-hidden="true" />Explore coursework<span className={styles.courseCount}>{COURSEWORK.length} subjects</span></span><ChevronDown size={16} aria-hidden="true" /></summary>
-            <ul className={styles.subjects}>{COURSEWORK.map(subject => <li key={subject}>{subject}</li>)}</ul>
-          </details>
+          <ul className={`${styles.coursework} ${styles.subjects}`} aria-label="Key coursework">{COURSEWORK.map(subject => <li key={subject}>{subject}</li>)}</ul>
         </motion.article>
 
-        <div className={styles.foundationGrid}>
-          {FOUNDATIONS.map(({ number, level, period, degree, institution, subjects, score, icon: Icon }) => (
-            <motion.article key={number} className={styles.foundation} initial={false} whileInView={entrance} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-              <div className={styles.foundationTop}><span className={styles.recordLabel}><span aria-hidden="true">{number}</span>{level}</span><span className={styles.period}>{period}</span></div>
-              <div className={styles.schoolContent}><span className={styles.schoolIcon}><Icon size={21} aria-hidden="true" /></span><div><h3 className={`${portfolioDisplay.className} ${styles.schoolDegree}`}>{degree}</h3><p className={styles.schoolName}>{institution}</p></div></div>
-              <div className={styles.foundationBottom}><p>{subjects}</p><div className={styles.schoolScore}><span className={portfolioDisplay.className}>{score}</span><span>Score</span></div></div>
-            </motion.article>
-          ))}
-        </div>
+        <ul className={styles.schools}>{SCHOOLS.map(({ period, name, score }) => <li key={name}><span>{period}</span><span>{name}</span><span>{score}</span></li>)}</ul>
 
         <div className={styles.footer}><span className={styles.footerIcon}><BookOpen size={17} aria-hidden="true" /></span><p>The learning continues through projects, research, and hands-on practice.</p><a href="#certificates">Beyond the classroom<ArrowUpRight size={15} aria-hidden="true" /></a></div>
       </div>

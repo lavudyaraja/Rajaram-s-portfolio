@@ -39,9 +39,9 @@ const STAT_CARDS = [
 /* ──────────────────────────────────────────────────────────── */
 const BOTTOM_STATS = [
   { emoji: "🚀",   value: String(PROJECTS.length), label: "Selected Projects" },
-  { emoji: "👥",   value: "BasicRoom", label: "Technical Content" },
+  { emoji: "👥",   value: "ByteYaar", label: "Technical Content" },
   { code:  "</>",  value: "AI + Web", label: "Engineering Focus" },
-  { emoji: "☕",   value: "3", label: "AI Workflow Tools" },
+  { emoji: "☕",   value: "2", label: "AI Workflow Tools" },
 ];
 
 /* ──────────────────────────────────────────────────────────── */

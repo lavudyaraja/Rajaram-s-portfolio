@@ -9,47 +9,82 @@ export const PROFILE = {
   resume: "/Rajaram-resume.pdf",
   github: "https://github.com/lavudyaraja",
   linkedin: "https://www.linkedin.com/in/lavudyaraja5228/",
-  youtube: "https://www.youtube.com/@thebasicsroom",
+  youtube: "https://www.youtube.com/@thebyteyaar",
   upwork: "https://www.upwork.com/freelancers/~01fe446ec16ca5fe06",
-  aiTools: ["Claude", "Cursor", "ChatGPT"],
+  aiTools: ["Claude", "ChatGPT"],
   summary: "I build full-stack web applications and AI-powered software using Next.js, React, TypeScript, and Python. My work connects responsive interfaces with backend APIs, databases, and machine learning systems.",
 } as const;
 
-export const EXPERIENCE = [
+type Experience = {
+  company: string;
+  position: string;
+  period: string;
+  description: string;
+  achievements: string[];
+  image?: string;
+  link?: { label: string; href: string };
+};
+
+export const EXPERIENCE: Experience[] = [
   {
     company: "KatterPrint",
     position: "Full-Stack Software Developer",
-    period: "Product development",
-    description: "Developing a smart self-service printing platform with web applications and printing-kiosk workflows.",
+    period: "June 2026 – Present",
+    description: "A self-service printing platform. Upload from your phone, scan the printer, pay, and print.",
     achievements: [
-      "Admin and vendor dashboards built with Next.js, React, TypeScript, and Tailwind CSS.",
-      "Backend APIs, database integrations, PDF uploads, document processing, and print-order flows.",
-      "Razorpay payment integration, file storage, deployment, and application architecture.",
+      "Built the website, the Android app, and the admin and vendor dashboards.",
+      "Wrote the print queue, so two phones can never take the same printer.",
+      "Added Razorpay payments, refunds, and PDF processing.",
     ],
-    tags: ["Next.js", "TypeScript", "PDF processing", "Razorpay"],
+    image: "/images/katterprint.png",
+    link: { label: "Read the case study", href: "/projects/katterprint/" },
+  },
+  {
+    company: "Quicklywash",
+    position: "Freelance Full-Stack Developer",
+    period: "November – December 2026",
+    description: "A laundry pickup and delivery platform, built for a client and live today.",
+    achievements: [
+      "Built booking, cash and Razorpay payments, and order tracking.",
+      "Gave admins, staff, and riders one dashboard, each with their own access.",
+      "Set up PostgreSQL on AWS with rate limits and verified payment webhooks.",
+    ],
+    image: "/images/quicklywash.png",
+    link: { label: "Open quicklywash.com", href: "https://quicklywash.com/" },
+  },
+  {
+    company: "University of Delhi",
+    position: "Research Intern",
+    period: "January – June 2026",
+    description: "Proposed BiDCNet, a CNN-Transformer that finds diseases in tomato leaves.",
+    achievements: [
+      "Reached 99.03% accuracy on the PlantVillage Tomato dataset.",
+      "Used Grad-CAM++ heatmaps to show which part of the leaf decided the answer.",
+      "Put the PyTorch model in a web app anyone can try.",
+    ],
+    image: "/images/tomatoguard.png",
+    link: { label: "Try the model", href: "https://tomatoguard-ai.vercel.app/" },
   },
   {
     company: "Vision AI Research Organisation",
     position: "Machine Learning Intern",
     period: "June – July 2024",
-    description: "Worked on machine learning models, preprocessing, and recommendation systems.",
+    description: "Worked on a recommendation system, from raw data to testing.",
     achievements: [
-      "Hybrid recommendation logic combining collaborative and content-based filtering.",
-      "Data preprocessing, model training, and evaluation of personalized recommendations.",
-      "Python-based experimentation and inference integration.",
+      "Combined collaborative and content-based filtering in one recommender.",
+      "Prepared the data, trained the models, and evaluated the results in Python.",
     ],
-    tags: ["Python", "Machine Learning", "Recommendation Systems"],
   },
   {
-    company: "BasicRoom",
-    position: "AI-Assisted Educational Video Creator",
-    period: "Independent channel",
-    description: "Creating educational videos and Shorts that explain technology in accessible language.",
+    company: "ByteYaar",
+    position: "Creator",
+    period: "My YouTube channel",
+    description: "Short videos that explain AI, phones, and the internet in simple Hindi.",
     achievements: [
-      "Technical explainers about AI agents, AI memory, computer hardware, the internet, and digital safety.",
-      "Visual storytelling with narration, diagrams, and on-screen captions.",
+      "Write, animate, and narrate each video with the help of AI tools.",
+      "Cover AI memory, computer hardware, online safety, and everyday apps.",
     ],
-    tags: ["AI video creation", "Technical explainers", "YouTube Shorts"],
-    href: PROFILE.youtube,
+    image: "/images/videos/iahLzGjMa8M.jpg",
+    link: { label: "Watch the channel", href: PROFILE.youtube },
   },
 ];

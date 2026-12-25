@@ -24,5 +24,5 @@ export const SKILL_ICONS: Record<(typeof SKILLS)[number], IconType> = {
   MongoDB: SiMongodb, Prisma: SiPrisma, "Neon DB": localMark("neon"), "Vector DB": DatabaseZap,
   Git: SiGit, GitHub: SiGithub, Docker: SiDocker, Linux: SiLinux, n8n: SiN8N,
   Figma: SiFigma, Canva: SiCanva, "VS Code": VscVscode, Postman: SiPostman,
-  npm: SiNpm, Yarn: SiYarn, Claude: SiClaude, Cursor: localMark("cursor"), ChatGPT: SiOpenai,
+  npm: SiNpm, Yarn: SiYarn, Claude: SiClaude, ChatGPT: SiOpenai,
 };
