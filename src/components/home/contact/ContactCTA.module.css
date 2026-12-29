@@ -19,7 +19,27 @@
 .panel li span { display: block; font-size: 13px; color: #a9b6cb; }
 .panel li strong { display: inline-flex; align-items: center; gap: 7px; margin-top: 3px; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .panel li a:hover strong { color: #a3e635; }
-.hire { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; font-size: 14px; font-weight: 600; }
-.hire:hover { color: #a3e635; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.actions a { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 22px; border: 1px solid #ffffff59; border-radius: 999px; font-size: 15px; font-weight: 700; }
+.actions a:hover { background: #ffffff1a; }
+.actions .primary { border-color: #a3e635; background: #a3e635; color: #0f172a; }
+.actions .primary:hover { background: #bef264; }
+
+.how { color: #0f172a; }
+.container a { text-decoration: none; }
+.how a:focus-visible { outline: 2px solid #4d7c0f; outline-offset: 4px; border-radius: 8px; }
+.how { padding: 56px 0 12px; }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 0; padding: 0; counter-reset: step; list-style: none; }
+.how li { counter-increment: step; }
+.how li::before { content: counter(step); display: block; margin-bottom: 12px; color: #4d7c0f; font-size: 15px; font-weight: 700; }
+.how strong { font-size: clamp(22px, 2.2vw, 29px); font-weight: 500; line-height: 1.15; letter-spacing: -0.045em; }
+.how p { margin: 8px 0 0; color: #475569; font-size: 15px; line-height: 1.65; text-wrap: pretty; }
+.how > div { display: flex; align-items: center; gap: 20px 32px; margin-top: 36px; }
+.how > div > p { margin: 0; }
+.how p a { color: #4d7c0f; font-weight: 700; }
+.how p a:hover { color: #365314; }
+.call { display: inline-flex; flex-shrink: 0; align-items: center; gap: 9px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #0f1a30; color: #fff; font-size: 15px; font-weight: 700; }
+.call:hover { background: #1e2d4d; }
 @media (max-width: 1000px) { .container { padding: 24px 32px 56px; } .copy { padding: 44px 0 32px 32px; } }
 @media (max-width: 767px) { .container { padding: 16px 12px 40px; } .panel { grid-template-columns: minmax(0,1fr); border-radius: 22px; } .copy { padding: 36px 20px 8px; } .portrait { width: min(100%, 340px); justify-self: center; } .panel li > a { padding: 14px 0; } }
+@media (max-width: 767px) { .how ol { grid-template-columns: minmax(0, 1fr); gap: 24px; } .how > div { flex-direction: column; align-items: flex-start; } .how { margin: 0 8px; } }

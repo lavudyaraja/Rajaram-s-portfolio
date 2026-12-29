@@ -1,6 +1,6 @@
 'use client'
 
-import { EXPERIENCE } from "@/data/profile";
+import { EXPERIENCE, PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import {
   Award,
@@ -135,7 +135,7 @@ const stats = [
   { label: "Development", value: "Full-Stack", icon: Zap },
   { label: "Selected Projects", value: String(PROJECTS.length), icon: Code },
   { label: "Focus", value: "AI / ML", icon: Globe },
-  { label: "AI Tools", value: "3", icon: Award },
+  { label: "AI Tools", value: String(PROFILE.aiTools.length), icon: Award },
 ];
 
 export default function About() {
@@ -240,7 +240,7 @@ export default function About() {
                   {/* Action Buttons */}
                   <div className="flex flex-col gap-3">
                     <a
-                      href="mailto:lavudyaraja12345@gmail.com" 
+                      href={`mailto:${PROFILE.email}`} 
                       className="flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-slate-200/5 hover:bg-slate-200/10 border border-slate-300/10 hover:border-slate-300/20 rounded-lg sm:rounded-xl text-slate-900 font-medium transition-all duration-300 group text-sm sm:text-base"
                     >
                       <Mail className="w-3 h-3 sm:w-4 sm:h-4 mr-2 group-hover:scale-110 transition-transform duration-300" />

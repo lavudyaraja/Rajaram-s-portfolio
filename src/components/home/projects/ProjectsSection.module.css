@@ -38,7 +38,8 @@
 .moreTop h4 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -0.03em; }
 .moreTop > span { padding: 3px 9px; border-radius: 999px; background: #f0f7df; font-size: 12px; font-weight: 600; color: #4d7c0f; }
 .more p { margin: 7px 0 8px; max-width: 60ch; font-size: 13px; line-height: 1.65; color: #526076; text-wrap: pretty; }
-.moreTags { margin-top: auto; font-size: 12px; color: #64748b; }
+.more .story { margin: 12px 0 16px; }
+.more .links { margin-top: 8px; }
 
 @media (max-width: 1000px) {
   .container { padding: 56px 32px; }

@@ -1,58 +1,43 @@
-"use client";
-
+import { PROFILE } from "@/data/profile";
 import { portfolioBody, portfolioDisplay } from "@/lib/fonts";
-import { ArrowUpRight, BookOpen, MapPin, University } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import styles from "./Education.module.css";
 
-const COURSEWORK = ["Data Structures & Algorithms", "Machine Learning", "Database Management Systems", "Artificial Intelligence"];
-const SCHOOLS = [
-  { period: "2019 – 2021", name: "Intermediate (MPC), TTWREIS COE Boys Narsapur", score: "91%" },
-  { period: "2018 – 2019", name: "SSC, ZPHS Boys No-2 Pargi", score: "83%" },
+const COURSEWORK = ["Data Structures & Algorithms", "DBMS", "Operating Systems", "Machine Learning"];
+const LEARNING = [
+  { title: "Algorithms & systems", text: "Problem solving, databases, and software engineering.", link: "See my code on GitHub", href: PROFILE.github },
+  { title: "ML / Deep Learning", text: "Training vision models and testing them on real data.", link: "Try TomatoGuard AI", href: "https://tomatoguard-ai.vercel.app/" },
+  { title: "Full-stack engineering", text: "Connecting web interfaces with data and backend services.", link: "Open KatterPrint", href: "https://katterprint.com/" },
 ];
 
 export default function Education() {
-  const reduceMotion = useReducedMotion();
-  const entrance = reduceMotion ? undefined : { y: [10, 0] };
-
   return (
     <section id="education" aria-labelledby="education-heading" className={`${portfolioBody.className} ${styles.section}`}>
       <div className={styles.container}>
-        <header className={styles.header}>
-          <div><h2 id="education-heading" className={`${portfolioDisplay.className} ${styles.heading}`}>Academic <span>journey.</span></h2></div>
-          <p className={styles.intro}>From a curiosity for mathematics and science to building with computer science.</p>
-        </header>
+        <h2 id="education-heading" className={`${portfolioDisplay.className} ${styles.heading}`}>Where I learned <span>the basics.</span></h2>
 
-        <motion.article className={styles.featured} initial={false} whileInView={entrance} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} aria-labelledby="degree-heading">
-          <div className={styles.featuredTop}>
-            <div className={styles.recordLabel}><span aria-hidden="true">01</span><University size={15} aria-hidden="true" />University education</div>
-            <span className={styles.period}>2022 – 2026</span>
+        <article className={styles.card} aria-labelledby="degree-heading">
+          <div className={styles.degree}>
+            <p className={styles.period}>2022 – 2026</p>
+            <h3 id="degree-heading" className={portfolioDisplay.className}>B.Tech in Computer Science & Engineering</h3>
+            <p className={styles.institution}>Central University of Haryana</p>
+            <p className={styles.location}><MapPin size={14} aria-hidden="true" />Mahendragarh, Haryana, India</p>
+            <p className={styles.cgpa}><strong className={portfolioDisplay.className}>7.5</strong><span>out of 10 CGPA</span></p>
+            <ul className={styles.coursework} aria-label="Coursework">{COURSEWORK.map(subject => <li key={subject}>{subject}</li>)}</ul>
           </div>
-          <div className={styles.featuredGrid}>
-            <div className={styles.degreeContent}>
-              <h3 id="degree-heading" className={`${portfolioDisplay.className} ${styles.degree}`}>B.Tech in Computer Science & Engineering</h3>
-              <p className={styles.institution}>Central University of Haryana</p>
-              <p className={styles.location}><MapPin size={13} aria-hidden="true" />Mahendragarh, Haryana, India</p>
-              <div className={styles.degreeBottom}>
-                <div className={styles.cgpa}><span className={portfolioDisplay.className}>7.5<span> / 10</span></span><span>CGPA</span></div>
-                <p>Exploring the connection between algorithms, intelligent systems, and useful applications.</p>
-              </div>
-            </div>
-            <div className={styles.focusPanel}>
-              <p className={styles.focusLabel}>Core learning areas</p>
-              <ol className={styles.focusList}>
-                <li><span aria-hidden="true">01</span><div><h4>Algorithms & systems</h4><p>Problem solving, databases, and software engineering.</p></div></li>
-                <li><span aria-hidden="true">02</span><div><h4>ML / Deep Learning</h4><p>Machine learning, artificial intelligence, and applied project work.</p></div></li>
-                <li><span aria-hidden="true">03</span><div><h4>Full-stack engineering</h4><p>Connecting web interfaces with data and backend services.</p></div></li>
-              </ol>
-            </div>
-          </div>
-          <ul className={`${styles.coursework} ${styles.subjects}`} aria-label="Key coursework">{COURSEWORK.map(subject => <li key={subject}>{subject}</li>)}</ul>
-        </motion.article>
 
-        <ul className={styles.schools}>{SCHOOLS.map(({ period, name, score }) => <li key={name}><span>{period}</span><span>{name}</span><span>{score}</span></li>)}</ul>
+          <ul className={styles.learning} aria-label="Core learning, with a project for each">
+            {LEARNING.map(({ title, text, link, href }) => <li key={title}>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                <h4 className={portfolioDisplay.className}>{title}</h4>
+                <p>{text}</p>
+                <span>{link}<ArrowUpRight size={17} aria-hidden="true" /></span>
+              </a>
+            </li>)}
+          </ul>
+        </article>
 
-        <div className={styles.footer}><span className={styles.footerIcon}><BookOpen size={17} aria-hidden="true" /></span><p>The learning continues through projects, research, and hands-on practice.</p><a href="#certificates">Beyond the classroom<ArrowUpRight size={15} aria-hidden="true" /></a></div>
+        <p className={styles.school}><strong>Intermediate MPC 91%</strong> — TTWREIS Narsapur</p>
       </div>
     </section>
   );

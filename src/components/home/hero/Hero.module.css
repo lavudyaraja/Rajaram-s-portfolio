@@ -25,6 +25,7 @@
 .roleDivider { height: 18px; width: 1px; background: #cbd5e1; }
 .lead { max-width: 15em; margin: 0; font-size: clamp(26px, 3.3vw, 44px); line-height: 1.14; letter-spacing: -0.045em; font-weight: 500; color: #1e293b; text-wrap: balance; }
 .description { max-width: 54ch; margin: 4px 0 0; font-size: 15px; line-height: 1.75; color: #526076; text-wrap: pretty; }
+.description a { color: #4d7c0f; font-weight: 700; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; min-height: 52px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background 180ms, border-color 180ms; }
 .primary { padding: 9px 10px 9px 23px; gap: 22px; background: #0f172a; color: white; }

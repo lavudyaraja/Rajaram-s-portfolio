@@ -62,7 +62,7 @@ export default function KatterPrintCaseStudy() {
         <h1 className={portfolioDisplay.className}>KatterPrint</h1>
         <p className={portfolioDisplay.className}>Print from your phone at any KatterPrint machine, without a queue or a shopkeeper. I built the app, the backend, and the dashboards behind it.</p>
       </header>
-      <div className={styles.cover} data-reveal="shot"><Image src="/images/katterprint.png" alt="KatterPrint home page: Print from your phone. Skip the queue." width={1873} height={887} priority sizes="(max-width: 1280px) 94vw, 1184px" /></div>
+      <div className={styles.cover} data-reveal="shot"><Image src="/images/katterprint.webp" alt="KatterPrint home page: Print from your phone. Skip the queue." width={1873} height={887} priority sizes="(max-width: 1280px) 94vw, 1184px" /></div>
 
       <section className={styles.flow} aria-labelledby="flow-heading">
         <h2 id="flow-heading" className={portfolioDisplay.className}>Four steps for the customer</h2>

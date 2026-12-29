@@ -4,6 +4,7 @@ import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { portfolioBody as bodyFont, portfolioDisplay as displayFont } from "@/lib/fonts";
 import { ArrowDown, ArrowUpRight, Briefcase, Download, Github, Linkedin, MapPin, Youtube } from "lucide-react";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import styles from "./Hero.module.css";
 
@@ -42,12 +43,12 @@ export default function Hero() {
         </div>
 
         <p className={styles.role}><span>ML / Deep Learning Engineer</span><span className={styles.roleDivider} aria-hidden="true" /><span>Full-Stack Developer</span></p>
-        <h1 id="hero-heading" className={`${displayFont.className} ${styles.headline}`} aria-label="Rajaram"><Letters text="Rajaram" /><span className={styles.period} aria-hidden="true">.</span></h1>
+        <h1 id="hero-heading" className={`${displayFont.className} ${styles.headline}`}><span className="sr-only">Rajaram Lavudya</span><Letters text="Rajaram" /><span className={styles.period} aria-hidden="true">.</span></h1>
 
         <div className={styles.content}>
           <p className={`${displayFont.className} ${styles.lead}`}>I train the model, then build the product around it.</p>
           <div className={styles.copy}>
-            <p className={styles.description}>I proposed BiDCNet, a CNN-Transformer for plant disease, as a research intern at the University of Delhi. Now I build KatterPrint and take on freelance web and AI projects.</p>
+            <p className={styles.description}>I proposed BiDCNet, a CNN-Transformer for plant disease, as a research intern at the University of Delhi. Now I build <Link href="/projects/katterprint/">KatterPrint</Link> and take on freelance web and AI projects.</p>
             <div className={styles.actions}>
               <a href="#projects" className={styles.primary}>Explore my work<span><ArrowUpRight size={19} aria-hidden="true" /></span></a>
               <a href={PROFILE.resume} download="Rajaram_Lavudya_Resume.pdf" className={styles.secondary}><Download size={17} aria-hidden="true" />Download CV</a>

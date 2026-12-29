@@ -11,7 +11,6 @@ import Hero from '@/components/home/hero/Hero'
 import ProjectsSection from '@/components/home/projects/ProjectsSection'
 import CombinedSkills from '@/components/home/skills/CombinedSkills'
 import TokenLoomSection from '@/components/home/tokenloom/TokenLoomSection'
-import BottomNav from '@/components/layout/BottomNav'
 import Footer from '@/components/layout/footer'
 
 export default function HomePage() {
@@ -21,8 +20,8 @@ export default function HomePage() {
         <Hero />
         <ProjectsSection />
         <Experience />
-        <AboutPreview />
         <CombinedSkills />
+        <AboutPreview />
         <TokenLoomSection />
         <Education />
         <CertificationSectionPage />
@@ -30,7 +29,6 @@ export default function HomePage() {
       </main>
       <MotionLayer />
       <Footer />
-      <BottomNav />
       <Chatbot />
     </div>
   );

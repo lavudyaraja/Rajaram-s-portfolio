@@ -201,3 +201,6 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;  /* Safari and Chrome */
 }
+
+/* Sections take focus after a jump, without a ring around the whole section. */
+section[tabindex="-1"]:focus { outline: none; }

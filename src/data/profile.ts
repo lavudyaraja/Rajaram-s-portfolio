@@ -21,7 +21,13 @@ type Experience = {
   period: string;
   description: string;
   achievements: string[];
+  icon: "printer" | "leaf" | "shirt" | "play";
+  tags: [string, string, string];
+  /** The two main roles get the large cards. */
+  featured?: boolean;
+  result?: { value: string; label: string };
   image?: string;
+  shorts?: { id: string; title: string }[];
   link?: { label: string; href: string };
 };
 
@@ -36,7 +42,11 @@ export const EXPERIENCE: Experience[] = [
       "Wrote the print queue, so two phones can never take the same printer.",
       "Added Razorpay payments, refunds, and PDF processing.",
     ],
-    image: "/images/katterprint.png",
+    icon: "printer",
+    tags: ["Next.js", "Razorpay", "PDF"],
+    featured: true,
+    result: { value: "4", label: "parts built: Android app, backend, dashboards, and website" },
+    image: "/images/katterprint.webp",
     link: { label: "Read the case study", href: "/projects/katterprint/" },
   },
   {
@@ -49,7 +59,10 @@ export const EXPERIENCE: Experience[] = [
       "Gave admins, staff, and riders one dashboard, each with their own access.",
       "Set up PostgreSQL on AWS with rate limits and verified payment webhooks.",
     ],
-    image: "/images/quicklywash.png",
+    icon: "shirt",
+    tags: ["Next.js", "PostgreSQL", "AWS"],
+    result: { value: "27", label: "database tables behind a live site" },
+    image: "/images/quicklywash.webp",
     link: { label: "Open quicklywash.com", href: "https://quicklywash.com/" },
   },
   {
@@ -62,29 +75,30 @@ export const EXPERIENCE: Experience[] = [
       "Used Grad-CAM++ heatmaps to show which part of the leaf decided the answer.",
       "Put the PyTorch model in a web app anyone can try.",
     ],
-    image: "/images/tomatoguard.png",
+    icon: "leaf",
+    tags: ["PyTorch", "CNN-Transformer", "Grad-CAM++"],
+    featured: true,
+    result: { value: "99.03%", label: "accuracy with BiDCNet on PlantVillage Tomato" },
+    image: "/images/tomatoguard.webp",
     link: { label: "Try the model", href: "https://tomatoguard-ai.vercel.app/" },
-  },
-  {
-    company: "Vision AI Research Organisation",
-    position: "Machine Learning Intern",
-    period: "June – July 2024",
-    description: "Worked on a recommendation system, from raw data to testing.",
-    achievements: [
-      "Combined collaborative and content-based filtering in one recommender.",
-      "Prepared the data, trained the models, and evaluated the results in Python.",
-    ],
   },
   {
     company: "ByteYaar",
     position: "Creator",
-    period: "My YouTube channel",
-    description: "Short videos that explain AI, phones, and the internet in simple Hindi.",
+    period: "Ongoing",
+    description: "My YouTube channel. Short videos that explain AI, phones, and the internet in simple Hindi.",
     achievements: [
       "Write, animate, and narrate each video with the help of AI tools.",
       "Cover AI memory, computer hardware, online safety, and everyday apps.",
     ],
-    image: "/images/videos/iahLzGjMa8M.jpg",
-    link: { label: "Watch the channel", href: PROFILE.youtube },
+    icon: "play",
+    tags: ["AI", "Phones", "Internet"],
+    result: { value: "15+", label: "Shorts published" },
+    shorts: [
+      { id: "aYatw-C7WKI", title: "Factory reset: can your photos come back?" },
+      { id: "GRAlfUH0qa0", title: "4 NFC sticker tricks" },
+      { id: "37vgPuZStH0", title: "4 new WhatsApp features" },
+    ],
+    link: { label: "@thebyteyaar", href: PROFILE.youtube },
   },
 ];

@@ -15,7 +15,6 @@ A stunning, fully responsive portfolio website showcasing modern web development
 - **Responsive Timeline** for education and experience
 - **Modern Footer** with inspirational quotes and social links
 - **Custom 404 Page** with glitch effects and terminal-style interface
-- **Blog Coming Soon Page** with animated counters and newsletter signup
 
 ### 🚀 Performance & Architecture
 - **Next.js 16** with App Router for optimal performance
@@ -65,9 +64,6 @@ portfolio/
 │   │   ├── about/           # About page
 │   │   ├── admin/           # Admin section
 │   │   ├── api/             # API routes
-│   │   ├── blog/            # Blog section with coming soon pages
-│   │   │   ├── page.tsx     # Blog main page
-│   │   │   └── [slug]/      # Dynamic blog routes
 │   │   ├── globals.css      # Global styles
 │   │   ├── layout.tsx       # Root layout
 │   │   ├── not-found.tsx    # Custom 404 page
@@ -79,11 +75,9 @@ portfolio/
 │   │   │   ├── hero/       # Hero section
 │   │   │   ├── skills/     # Skills showcase
 │   │   │   ├── projects/   # Project displays
-│   │   │   ├── blog/       # Blog components
 │   │   │   └── chatbot/    # Interactive chatbot
 │   │   ├── layout/         # Layout components
-│   │   │   ├── footer.tsx  # Footer component
-│   │   │   └── BottomNav.tsx   # Responsive navigation dock
+│   │   │   └── footer.tsx  # Footer component
 │   │   ├── theme/          # Theme-related components
 │   │   └── ui/             # Reusable UI components
 │   ├── constants/           # Project and data constants
@@ -103,7 +97,6 @@ portfolio/
 ## 🎨 Component Showcase
 
 ### 🧭 Navigation Components
-- **BottomNav** — Responsive section navigation with active-section tracking.
 
 ### 💫 Hero Section
 - **ModernHero** - Dynamic background with floating elements and interactive terminal
@@ -126,12 +119,6 @@ portfolio/
 - **Footer** - Multi-column layout with rotating inspirational quotes
 - Social media links with hover effects and quick navigation
 - Tech stack showcase with animated icons
-
-### 📝 Blog Section
-- **Coming Soon Page** - Professional blog landing with newsletter signup
-- **Article Pages** - Dynamic routing for individual articles
-- **Animated counters** showing blog statistics
-- **Newsletter integration** for reader notifications
 
 ## 🚀 Getting Started
 
@@ -197,10 +184,6 @@ yarn start
 1. **Update Skill Categories** - Modify skill categories in `src/components/home/skills/CombinedSkills.tsx`
 2. **Add Technology Icons** - Update the icon mappings in the same file
 3. **Customize Colors** - Modify Tailwind color scheme in `tailwind.config.ts`
-
-### Navigation
-The portfolio uses the responsive `BottomNav` dock in
-`src/components/layout/BottomNav.tsx`. Edit its items to change section links.
 
 ### Customizing Colors
 Edit the color scheme in `tailwind.config.ts`:
