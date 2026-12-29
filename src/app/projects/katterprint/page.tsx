@@ -90,7 +90,7 @@ export default function KatterPrintCaseStudy() {
 
       <footer className={styles.end}>
         <h2 className={portfolioDisplay.className}>Need something like this built?</h2>
-        <div><a href={`mailto:${PROFILE.email}?subject=${encodeURIComponent("I read the KatterPrint case study")}`}>Email me<ArrowUpRight size={18} aria-hidden="true" /></a><Link href="/hireme/">How I work</Link></div>
+        <div><a href={`mailto:${PROFILE.email}?subject=${encodeURIComponent("I read the KatterPrint case study")}`}>Email me<ArrowUpRight size={18} aria-hidden="true" /></a><Link href="/hireme/">Hire me</Link></div>
       </footer>
     </div>
     <MotionLayer />

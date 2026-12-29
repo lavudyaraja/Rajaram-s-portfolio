@@ -20,7 +20,7 @@ export default function Footer() {
         </Link>
 
         <nav aria-label="Footer" className="flex flex-wrap justify-between gap-x-10 gap-y-2 border-b border-slate-200 py-5 text-sm font-semibold text-slate-600">
-          <ul className="flex flex-wrap gap-x-6">{PROJECT_PAGES.map(({ name, href }) => <li key={href}><Link href={href} className={`inline-flex min-h-11 items-center hover:text-lime-700 ${FOCUS}`}>{name}</Link></li>)}</ul>
+          <ul className="flex flex-wrap gap-x-6">{[{ name: "Hire me", href: "/hireme/" }, ...PROJECT_PAGES].map(({ name, href }) => <li key={href}><Link href={href} className={`inline-flex min-h-11 items-center hover:text-lime-700 ${FOCUS}`}>{name}</Link></li>)}</ul>
           <ul className="flex flex-wrap gap-x-6">{[["Email", HIRE_LINKS.email], ["GitHub", PROFILE.github], ["LinkedIn", PROFILE.linkedin], ["WhatsApp", HIRE_LINKS.whatsapp]].map(([label, href]) => <li key={label}><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`inline-flex min-h-11 items-center hover:text-lime-700 ${FOCUS}`}>{label}</a></li>)}</ul>
         </nav>
 

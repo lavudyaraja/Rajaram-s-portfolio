@@ -51,6 +51,7 @@ export default function Hero() {
             <p className={styles.description}>I proposed BiDCNet, a CNN-Transformer for plant disease, as a research intern at the University of Delhi. Now I build <Link href="/projects/katterprint/">KatterPrint</Link> and take on freelance web and AI projects.</p>
             <div className={styles.actions}>
               <a href="#projects" className={styles.primary}>Explore my work<span><ArrowUpRight size={19} aria-hidden="true" /></span></a>
+              <Link href="/hireme/" className={styles.hire}>Hire me<ArrowUpRight size={18} aria-hidden="true" /></Link>
               <a href={PROFILE.resume} download="Rajaram_Lavudya_Resume.pdf" className={styles.secondary}><Download size={17} aria-hidden="true" />Download CV</a>
             </div>
             <div className={styles.socials}>

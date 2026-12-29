@@ -34,6 +34,7 @@ export default function ContactCTA() {
         <div className={styles.actions}>
           <a href={HIRE_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={styles.primary}><MessageCircle size={18} aria-hidden="true" />Message on WhatsApp</a>
           <a href={HIRE_LINKS.email}><Mail size={18} aria-hidden="true" />Email me</a>
+          <Link href="/hireme/">Hire me<ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
         <div className={styles.email}>
           <a href={`mailto:${PROFILE.email}`} className={portfolioDisplay.className}>{PROFILE.email}</a>
@@ -48,7 +49,7 @@ export default function ContactCTA() {
         <ol>{STEPS.map(({ title, text }) => <li key={title}><strong className={portfolioDisplay.className}>{title}</strong><p>{text}</p></li>)}</ol>
         <div>
           <a href={HIRE_LINKS.call} target="_blank" rel="noopener noreferrer" className={styles.call}><CalendarClock size={18} aria-hidden="true" />Book a free 15-minute call</a>
-          <p>Live now: <a href="https://quicklywash.com/" target="_blank" rel="noopener noreferrer">Quicklywash, built for a client</a> and <a href="https://katterprint.com/" target="_blank" rel="noopener noreferrer">KatterPrint</a>. Based in Delhi, working remotely across India and worldwide. <Link href="/hireme/">See proof of my work</Link></p>
+          <p>Live now: <a href="https://quicklywash.com/" target="_blank" rel="noopener noreferrer">Quicklywash, built for a client</a> and <a href="https://katterprint.com/" target="_blank" rel="noopener noreferrer">KatterPrint</a>. Based in Delhi, working remotely across India and worldwide.</p>
         </div>
       </div>
     </div>

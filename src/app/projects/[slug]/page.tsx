@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <footer className={styles.end}>
         <h2 className={portfolioDisplay.className}>Need something like this built?</h2>
-        <div><a href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(`I read about ${study.name}`)}`}>Email me<ArrowUpRight size={18} aria-hidden="true" /></a>{study.source && <a href={study.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a>}<Link href="/hireme/">How I work</Link></div>
+        <div><a href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(`I read about ${study.name}`)}`}>Email me<ArrowUpRight size={18} aria-hidden="true" /></a>{study.source && <a href={study.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a>}<Link href="/hireme/">Hire me</Link></div>
       </footer>
     </div>
     <MotionLayer />
