@@ -1,9 +1,14 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
-// Counts visits in Upstash Redis. Vercel adds these two values when the store is connected.
-const URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+// Counts visits in Upstash Redis. Vercel adds the address and the token when the store is
+// connected, and puts a prefix before the names when one was typed there.
+const setting = (...endings: string[]) => {
+  const name = Object.keys(process.env).find(key => endings.some(ending => key.endsWith(ending)) && process.env[key]);
+  return name ? process.env[name] : undefined;
+};
+const URL = setting("KV_REST_API_URL", "REDIS_REST_URL");
+const TOKEN = setting("KV_REST_API_TOKEN", "REDIS_REST_TOKEN");
 const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|curl|wget|python/i;
 const DAY = 86_400;
 
